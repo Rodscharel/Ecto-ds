@@ -1,6 +1,10 @@
 # ECTO DS — Sintetizador Polifônico Wavetable + Multi-Note Arp | Level Beat
 
-Homebrew nativo de **Nintendo DSi / DSi XL (modo TWL / ARM946E-S @ 134 MHz)** compilado com **BlocksDS**, com tela superior de apresentação da produtora **Level Beat**, tela inferior de abertura **ECTO DS** em massinha de modelar estilo retrô anos 80/90, ícone animado de sintetizador no menu do console/TWiLight Menu++, **Arpeggiator multi-nota real (com latch de 8 notas no `HOLD` e 24 presets `SEQ` prontos com Arp ativo)**, **Sequenciador polifônico de 64 steps (`SEQ64`) com notas longas para ambient**, **Pads Isomórficos 8×6** via `SELECT`, motor DSP livre de ruídos e **visual retrô arredondado**.
+**E se o seu Nintendo DSi virasse um sintetizador wavetable de bolso de verdade?**
+
+O **ECTO DS** nasceu dessa vontade — misturar a magia dos consoles portáteis com o prazer tátil de fazer música eletrônica, chiptune e paisagens *ambient* em qualquer lugar. Criado pela **Level Beat** rodando nativamente no hardware do **Nintendo DSi / DSi XL**, ele foi pensado desde a tela de abertura retrô em massinha e o ícone animado no menu até o último filtro para dar vontade de abrir o console, plugar o fone e sair criando.
+
+Por baixo do visual retrô cheio de personalidade, o ECTO DS entrega um motor de síntese limpo e responsivo com **96 presets**, **arpeggiator multi-nota** (com trava de até 8 notas no `HOLD`), **pads isomórficos 8×6** na ponta do botão `SELECT` e um **sequenciador polifônico de 64 steps (`SEQ64`)** feito tanto para grooves rápidos quanto para notas longas cheias de *release* e atmosfera.
 
 > 📖 **Manual de Instruções Ilustrado:** confira o **[Manual Ilustrado (docs/MANUAL.md)](docs/MANUAL.md)** ou abra a **[Versão Editorial / Imprimível (docs/MANUAL.html)](docs/MANUAL.html)** com diagramas detalhados de cada tela e função!
 
