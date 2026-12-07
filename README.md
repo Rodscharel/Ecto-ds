@@ -2,7 +2,7 @@
 
 **E se o seu Nintendo DSi virasse um sintetizador wavetable de bolso de verdade?**
 
-O **ECTO DS** nasceu dessa vontade — misturar a magia dos consoles portáteis com o prazer tátil de fazer música eletrônica, chiptune e paisagens *ambient* em qualquer lugar. Criado por **Level Beat** rodando nativamente no hardware do **Nintendo DSi / DSi XL**, ele foi pensado desde a tela de abertura retrô em massinha e o ícone animado no menu até o último filtro para dar vontade de abrir o console, plugar o fone e sair criando.
+O **ECTO DS** nasceu da vontade de misturar a magia dos consoles portáteis com o prazer tátil de fazer música eletrônica, chiptune e paisagens *ambient* em qualquer lugar. Criado por **Level Beat** rodando nativamente no hardware do **Nintendo DSi / DSi XL**, ele foi pensado desde a tela de abertura retrô em massinha e o ícone animado no menu até o último filtro para dar vontade de abrir o console, plugar o fone e sair criando.
 
 Por baixo do visual retrô cheio de personalidade, o ECTO DS entrega um motor de síntese limpo e responsivo com **96 presets**, **arpeggiator multi-nota** (com trava de até 8 notas no `HOLD`), **pads isomórficos 8×6** na ponta do botão `SELECT` e um **sequenciador polifônico de 64 steps (`SEQ64`)** feito tanto para grooves rápidos quanto para notas longas cheias de *release* e atmosfera.
 
