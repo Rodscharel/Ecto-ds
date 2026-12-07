@@ -75,20 +75,23 @@ Visor superior do sequenciador de 64 steps com destaque de notas longas (`===` /
 
 ## Como Recompilar e Rodar os Testes
 
-> **Nota para Windows / MSYS2:** GNU Make no BlocksDS não aceita espaços no caminho da pasta do projeto. Clone ou acesse o repositório por um caminho sem espaços (ou use caminho curto 8.3 no MSYS2).
+- **Pré-requisitos:** [BlocksDS / Wonderful Toolchain](https://blocksds.skylyrac.net/docs/setup/options/) para compilar a ROM `.nds`; qualquer compilador **GCC** (Linux, macOS ou Windows MSYS2 UCRT64) para a suíte de testes no host.
+- **Nota para Windows / MSYS2:** GNU Make no BlocksDS não aceita espaços no caminho da pasta do projeto. Clone ou acesse o repositório por um caminho sem espaços (ou use caminho curto 8.3 no MSYS2).
 
 ```bash
-# 1. Regenerar headers/assets gráficos (requer Pillow)
-python tools/gen_assets.py --all
-
-# 2. Compilar e rodar a suíte de testes no host (GCC / MSYS2 UCRT64)
-mkdir -p tests/bin
-gcc -O2 -Wall -Wextra -Werror -Isource tests/test_host.c source/synth/presets.c source/synth/wavetables.c source/synth/dsp.arm.c source/synth/sequencer.c source/ui/controls.c source/ui/render.arm.c -lm -o tests/bin/test_host_v5.exe
-./tests/bin/test_host_v5.exe .
-
-# 3. Compilar ROM NDS/DSi (BlocksDS)
+# 1. Compilar a ROM NDS/DSi (BlocksDS)
 source /opt/wonderful/bin/wf-env -a
 make clean && make
+# Gera ecto_ds.nds pronto para o cartão SD / TWiLight Menu++
+
+# 2. Compilar e rodar a suíte completa de testes no host
+mkdir -p tests/bin
+gcc -O2 -Wall -Wextra -Werror -Isource tests/test_host.c source/synth/presets.c source/synth/wavetables.c source/synth/dsp.arm.c source/synth/sequencer.c source/ui/controls.c source/ui/render.arm.c -lm -o tests/bin/test_host
+./tests/bin/test_host tests/bin
+
+# 3. Regenerar headers/assets ou pranchas do manual (opcional — requer Pillow + NumPy)
+python tools/gen_assets.py --all
+python tools/build_manual_graphics.py
 ```
 
 ---
