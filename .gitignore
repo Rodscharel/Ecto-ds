@@ -1,0 +1,25 @@
+# BlocksDS / ARM build artifacts
+build/
+*.elf
+*.map
+*.o
+*.d
+*.arm9
+*.arm7
+
+# Compiled Nintendo DS/DSi ROMs (distributed via GitHub Releases)
+*.nds
+
+# Host test binaries and scratch exports
+tests/bin/
+*.exe
+*.ppm
+*.wav
+
+# Python / OS / Editor artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+*.tmp
