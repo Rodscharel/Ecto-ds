@@ -1,102 +1,103 @@
-# ECTO DS — Manual de Instruções Ilustrado
+# ECTO DS — Illustrated User Manual
 
-Homebrew nativo de **Nintendo DSi / DSi XL** desenvolvido pela **Level Beat**, voltado para síntese wavetable, arpeggiator multi-nota e sequenciamento polifônico portátil com interface visual retrô.
+Native **Nintendo DSi / DSi XL** synthesizer homebrew developed by **Level Beat**, built for wavetable sound design, multi-note arpeggiation, and portable polyphonic sequencing with a retro tactile interface.
 
-> 💡 Para imprimir em A4/PDF ou visualizar no navegador com diagramação editorial, abra também **[docs/MANUAL.html](MANUAL.html)**.
+> 🌐 **Language:** English | [🇧🇷 Versão em Português (MANUAL.pt-BR.md)](MANUAL.pt-BR.md) · [Back to README](../README.md)
+> 💡 To print in A4/PDF or view with editorial layout in your browser, open **[docs/MANUAL.html](MANUAL.html)**.
 
-![Capa do Manual ECTO DS](manual/fig_00_cover.png)
-
----
-
-## Índice
-
-- [01.0 Hardware & Controles Físicos](#010-hardware--controles-físicos)
-- [02.0 Sintetizador Retrô & Teclado](#020-sintetizador-retrô--teclado)
-- [03.0 Pads Isomórficos 8×6 (`SELECT`)](#030-pads-isomórficos-86-select)
-- [04.0 Sequenciador `SEQ64` & Notas Longas](#040-sequenciador-seq64--notas-longas)
-- [05.0 Receitas: Música Ambient & Multi-Note Arp](#050-receitas-música-ambient--multi-note-arp)
-- [06.0 Referência Completa dos 12 Modos](#060-referência-completa-dos-12-modos)
+![ECTO DS User Manual Cover](manual/fig_00_cover.png)
 
 ---
 
-## 01.0 Hardware & Controles Físicos
+## Table of Contents
 
-![Mapa físico do Nintendo DSi XL com setas numeradas](manual/fig_01_overview.png)
+- [01.0 Hardware & Physical Controls](#010-hardware--physical-controls)
+- [02.0 Retro Synthesizer & Keyboard](#020-retro-synthesizer--keyboard)
+- [03.0 Isomorphic Pads 8x6 (`SELECT`)](#030-isomorphic-pads-8x6-select)
+- [04.0 Sequencer `SEQ64` & Long Notes](#040-sequencer-seq64--long-notes)
+- [05.0 Recipes: Ambient Music & Multi-Note Arp](#050-recipes-ambient-music--multi-note-arp)
+- [06.0 Complete 12-Mode Reference](#060-complete-12-mode-reference)
 
-| # | Controle | Função Principal | Dicas / Combos |
+---
+
+## 01.0 Hardware & Physical Controls
+
+![Physical hardware map of Nintendo DSi XL with numbered arrows](manual/fig_01_overview.png)
+
+| # | Control | Primary Function | Tips & Combos |
 | :---: | :--- | :--- | :--- |
-| **01** | **Tela Superior IPS** | Visor de knobs, categorias, osciloscópio 30 FPS e monitor de 64 steps | Atualiza knobs com `L` / `R` |
-| **02** | **L / R (Bumpers)** | Diminui (`L`) ou aumenta (`R`) o knob selecionado | Segure `SELECT + L/R` para salto rápido (`±8` ou `±1` oitava no `SEQ64`) |
-| **03** | **D-Pad (Esquerda)** | Seleciona os 4 knobs da coluna esquerda (`VOLUME`, `PAGE`, `PRESET`, `ALGO`) | No `SEQ64`, navega o cursor entre os 64 steps |
-| **04** | **Botão POWER** | Liga/desliga o DSi XL | Para voltar ao menu sem travar, use `SELECT + START` |
-| **05** | **Microfone & LEDs** | Indicadores de energia, carga e Wi-Fi na dobradiça | — |
-| **06** | **Y / X / A / B** | Selecionam os 4 knobs da página atual na base do visor | No `SEQ64`: `A` adiciona, `Y` apaga, `X` duração longa, `B` accent |
-| **07** | **Tela Tátil** | 12 modos, piano 27 teclas, grade **Pads Isomórficos 8×6** e **Drum Machine `SEQ64`** | Tela resistiva de 1 toque por vez (use `CHORD`/`HOLD`/`SEQ64` para polifonia) |
-| **08** | **START & SELECT** | `START`: Play/Stop do sequenciador · `SELECT` (toque): alterna **Pads 8×6** | `SELECT + START`: saída limpa para o TWiLight Menu++ |
+| **01** | **Top IPS Display** | Displays knobs, categories, 30 FPS waveform LCD, and 64-step monitor | Dial active knob with `L` / `R` |
+| **02** | **L / R (Bumpers)** | Decreases (`L`) or increases (`R`) the selected knob | Hold `SELECT + L/R` for fast jump (`±8` or `±1` octave in `SEQ64`) |
+| **03** | **D-Pad (Left)** | Selects the 4 left-column knobs (`VOLUME`, `PAGE`, `PRESET`, `ALGO`) | In `SEQ64`, moves the step cursor across 64 steps |
+| **04** | **POWER Button** | Powers console on/off | To return to TWiLight Menu++ cleanly, use `SELECT + START` |
+| **05** | **Mic & Status LEDs** | Power, charge, and Wi-Fi indicators above the hinge | — |
+| **06** | **Y / X / A / B** | Select the 4 contextual right knobs at the bottom of the LCD | In `SEQ64`: `A` adds, `Y` deletes, `X` cycles long duration, `B` accent |
+| **07** | **Touchscreen** | 12 modes, 27-key piano, **8×6 Isomorphic Pads**, and **`SEQ64` Drum Machine** | Single-touch resistive panel (use `CHORD`/`HOLD`/`SEQ64` for polyphony) |
+| **08** | **START & SELECT** | `START`: Sequencer Play/Stop · `SELECT` (tap): toggles **8×6 Pads** | `SELECT + START`: safe exit back to TWiLight Menu++ |
 
 ---
 
-## 02.0 Sintetizador Retrô & Teclado
+## 02.0 Retro Synthesizer & Keyboard
 
-![Diagrama do sintetizador retrô e teclado piano](manual/fig_02_synth_deck.png)
+![Diagram of the retro synthesizer interface and 27-key piano](manual/fig_02_synth_deck.png)
 
-- **Categorias (`vALGO`):** `LEAD` (12), `BASS` (12), `PAD` (24), `PLUCK` (12), `PIANO` (12) e `SEQ` (24 presets já configurados com **Arpeggiator multi-nota**).
-- **12 Botões de Modo:** `FX`, `SEL`, `ENV`, `LFO`, `EDIT`, `GLO`, `HOME`, `SAVE`, `ARP`, `SEQ`, `PLAY` e `REC`.
-- **Faixa 3 (`OCT-` / `HOLD` / `SEQ64` / `OCT+`):**
-  - `OCT-` / `OCT+`: muda o teclado entre `-3` e `+3` oitavas.
-  - `HOLD`: trava notas sem precisar segurar a tela; com `ARP` ativo, empilha **até 8 notas** em sequência.
-  - `SEQ64`: abre imediatamente a tela tátil do sequenciador de 64 steps.
-
----
-
-## 03.0 Pads Isomórficos 8×6 (`SELECT`)
-
-![Diagrama dos pads isomórficos 8x6 no DSi XL](manual/fig_03_isomorphic_pads.png)
-
-1. Dê um **toque rápido em `SELECT`** para substituir a tela tátil pelos **48 pads arredondados (8×6)**.
-2. **Intervalos isomórficos em quartas:** cada coluna para a direita sobe **+1 semitom** (`CHROM`) ou **+1 grau da escala**; cada linha para cima sobe **+5 semitons** (ou **+3 graus da escala**), alcançando **3+ oitavas** numa única tela.
-3. **Seletor de Escala (`SCALE`):** toque para alternar entre `CHROM`, `MAJOR`, `MINOR`, `DORIAN`, `PNT MAJ`, `PNT MIN` e `BLUES`.
-4. **`HOLD` nos Pads 8×6:** toque para ativar `HLD*` e travar até 8 pads em âmbar no Arpeggiator.
-5. **Voltar (`KEYS`):** toque em `KEYS` ou dê outro toque rápido em `SELECT`.
+- **Categories (`vALGO`):** `LEAD` (12), `BASS` (12), `PAD` (24), `PLUCK` (12), `PIANO` (12), and `SEQ` (24 presets pre-configured with the **multi-note Arpeggiator** enabled).
+- **12 Mode Buttons:** `FX`, `SEL`, `ENV`, `LFO`, `EDIT`, `GLO`, `HOME`, `SAVE`, `ARP`, `SEQ`, `PLAY`, and `REC`.
+- **Strip 3 (`OCT-` / `HOLD` / `SEQ64` / `OCT+`):**
+  - `OCT-` / `OCT+`: shifts keyboard range from `-3` to `+3` octaves.
+  - `HOLD`: keeps notes latched after releasing the stylus/finger; with `ARP` on, stacks **up to 8 notes** in sequence.
+  - `SEQ64`: immediately opens the 64-step tactile drum-machine sequencer screen.
 
 ---
 
-## 04.0 Sequenciador `SEQ64` & Notas Longas
+## 03.0 Isomorphic Pads 8x6 (`SELECT`)
 
-![Diagrama da tela tatil SEQ64 estilo drum machine](manual/fig_04_seq64_drum.png)
+![Diagram of the 8x6 isomorphic pad grid on DSi XL](manual/fig_03_isomorphic_pads.png)
 
-- **4 Páginas de 16 Steps (`01-16`, `17-32`, `33-48`, `49-64`):** um LED ciano mostra em qual página o *playhead* está tocando.
-- **Edição rápida estilo Drum Machine (botões físicos):**
-  - **`D-Pad`**: move o cursor âmbar pelos **64 steps**.
-  - **`A`**: adiciona/ativa o step (toca preview e amplia o tamanho do loop se necessário).
-  - **`Y`**: apaga o step selecionado (`active = 0`, limpa accent/acorde/duração).
-  - **`X`**: cicla a **duração longa da nota** (`1 → 2 → 4 → 8 → 16 → 32` steps). Passos sustentados aparecem com etiqueta `X4` e faixa ciano `===`.
-  - **`B`**: liga/desliga **Accent** no step.
-  - **`L` / `R`**: ajusta a nota do step por **semitom** (segure **`SELECT + L/R`** para mudar **±1 oitava**).
-- **Barra superior tátil:** `PLAY/STOP`, `REC`, `L:16..64` (tamanho do loop), `D:1S..32S` (duração longa), `CHD` (tocar acorde no step) e `KEYS` (voltar).
+1. Give **`SELECT` a quick tap** to replace the bottom screen with **48 rounded pads (8×6)**.
+2. **Isomorphic fourths layout:** each column to the right steps **+1 semitone** (`CHROM`) or **+1 scale degree**; each row upward jumps **+5 semitones** (or **+3 scale degrees**), giving **3+ octaves** on one screen.
+3. **Scale Selector (`SCALE`):** tap to cycle `CHROM`, `MAJOR`, `MINOR`, `DORIAN`, `PNT MAJ`, `PNT MIN`, and `BLUES`.
+4. **`HOLD` on 8×6 Pads:** tap `HOLD` (`HLD*`) and stack up to 8 amber pads into the Arpeggiator.
+5. **Exit (`KEYS`):** tap `KEYS` or quickly tap `SELECT` again.
 
 ---
 
-## 05.0 Receitas: Música Ambient & Multi-Note Arp
+## 04.0 Sequencer `SEQ64` & Long Notes
 
-### 1. Como criar composições Ambient com caudas longas (sem cortes)
-1. Escolha um preset de **`PAD`** (ex.: `P25 LUSH PAD`, `P27 CS80 BLAD` ou `P40 CATHEDRAL`).
-2. Em **`ENV`**, deixe ataque suave (`ATK1 ~ 45`) e *release* longo (`REL1 ~ 105–120`).
-3. Toque em **`SEQ64`** e coloque **`L:64`** na barra superior.
-4. No Step `01`, pressione **`X`** até marcar `X8` ou `X16`, escolha a nota com `L`/`R` e, se quiser acordes abertos, toque em **`CHD`**.
-5. Avance com o D-Pad até a página `17-32` e adicione outra nota longa (`X8`/`X16`).
-6. Aperte **`START`**: cada voz controla seu próprio *gate* — notas novas **não cortam** o *release* longo da nota anterior.
+![Diagram of the SEQ64 drum-machine touch screen](manual/fig_04_seq64_drum.png)
 
-### 2. Arpeggiator Multi-Nota com 8 notas travadas
-1. Escolha qualquer preset `SEQ` (`P73–P96`) ou toque duas vezes em **`ARP`** para ativar o LED âmbar.
-2. Ligue **`HOLD`** (ou `HLD*` nos Pads Isomórficos 8×6).
-3. Toque de 2 a 8 notas uma após a outra — todas ficam destacadas em âmbar e o arpeggiator toca todas em loop nos modos `UP`, `DOWN`, `UP/DN`, `RAND` ou `ORDER`.
+- **4 Pages of 16 Steps (`01-16`, `17-32`, `33-48`, `49-64`):** a cyan LED highlights whichever page the playhead is currently playing.
+- **Drum-Machine Hardware Editing:**
+  - **`D-Pad`**: moves the amber cursor across all **64 steps** and flips pages automatically.
+  - **`A`**: adds/activates the selected step (plays a short preview and expands loop length if needed).
+  - **`Y`**: deletes/clears the selected step (`active = 0`, resets accent/chord/duration).
+  - **`X`**: cycles **long note duration** (`1 → 2 → 4 → 8 → 16 → 32` steps). Sustained steps display an `X4` badge and cyan `===` bar.
+  - **`B`**: toggles step **Accent**.
+  - **`L` / `R`**: shifts step pitch by **semitone** (hold **`SELECT + L/R`** for **±1 octave**).
+- **Top touch toolbar:** `PLAY/STOP`, `REC`, `L:16..64` (loop length), `D:1S..32S` (long note duration), `CHD` (chord trigger), and `KEYS` (return to keyboard).
 
 ---
 
-## 06.0 Referência Completa dos 12 Modos
+## 05.0 Recipes: Ambient Music & Multi-Note Arp
 
-| Botão | Páginas | Knob `Y` | Knob `X` | Knob `A` | Knob `B` |
+### 1. Creating Long Ambient Soundscapes (Without Cutoffs)
+1. Pick a **`PAD`** preset (e.g. `P25 LUSH PAD`, `P27 CS80 BLAD`, or `P40 CATHEDRAL`).
+2. In **`ENV`**, set a soft attack (`ATK1 ~ 45`) and a long release (`REL1 ~ 105–120`).
+3. Tap **`SEQ64`** and set loop length to **`L:64`** on the top bar.
+4. On Step `01`, press **`X`** until `X8` or `X16` appears, set pitch with `L`/`R`, and optionally toggle **`CHD`** for open chords.
+5. Move to page `17-32` with the D-Pad and add another long note (`X8`/`X16`).
+6. Press **`START`**: each voice manages its own gate timer, so **new steps never choke the long release tail of previous notes.**
+
+### 2. Multi-Note Arpeggiator with 8-Note Latch
+1. Select any `SEQ` preset (`P73–P96`) or tap **`ARP`** twice to turn on its amber LED.
+2. Enable **`HOLD`** (or `HLD*` in 8×6 Isomorphic Pads mode).
+3. Tap 2 to 8 notes one after another — all latched keys light up in amber and loop across `UP`, `DOWN`, `UP/DN`, `RAND`, or `ORDER`.
+
+---
+
+## 06.0 Complete 12-Mode Reference
+
+| Button | Pages | Knob `Y` | Knob `X` | Knob `A` | Knob `B` |
 | :--- | :---: | :--- | :--- | :--- | :--- |
 | **HOME** | 2 | `CUTOF` / `FLT` | `RESO` / `DRIVE` | `WTPOS` / `ENV2` | `DELAY` / `MACRO` |
 | **EDIT** | 3 | `WT1` / `WT2` / `SUB` | `POS1` / `POS2` / `SUBLV` | `WARP` / `SEMI2` / `NOISE` | `W.AMT` / `LVL2` / `NSELV` |
@@ -109,4 +110,4 @@ Homebrew nativo de **Nintendo DSi / DSi XL** desenvolvido pela **Level Beat**, v
 | **GLO** | 1 | `BPM` | `POLY/MONO` | `GLIDE` | `DET2` |
 | **SAVE** | 1 | `SLOT` | `R → SAVE SD` | `R → COPY PRESET` | `R → FACTORY RESET` |
 
-- **Salvamento no SD:** pressione **`SAVE`** (ou `SAVE` → `X + R`) para gravar todos os 96 presets e 24 sequências de 64 steps em `sd:/ecto_ds/bank.bin`.
+- **SD Card Saving:** tap **`SAVE`** (or `SAVE` → `X + R`) to write all 96 presets and 24 64-step sequences atomically to `sd:/ecto_ds/bank.bin`.

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ECTO DS — Manual de Instruções (Level Beat)</title>
+<title>ECTO DS — Instruction Manual (Level Beat)</title>
 <style>
   :root {
     --paper: #F4F3EF;
@@ -233,55 +233,55 @@
 <div class="page-wrap">
 
   <div class="topbar">
-    <span class="brand"><span class="pill-orange">LEVEL BEAT</span> ECTO DS // MANUAL DE INSTRUÇÕES</span>
-    <span>NINTENDO DSi / DSi XL (MODO TWL) · REV 1.0</span>
+    <span class="brand"><span class="pill-orange">LEVEL BEAT</span> ECTO DS // INSTRUCTION MANUAL</span>
+    <span>NINTENDO DSi / DSi XL (TWL MODE) · <a href="MANUAL.pt-BR.html" style="color:#F05A28;font-weight:700;text-decoration:none;">PT-BR EDITION</a></span>
   </div>
 
   <figure class="plate">
-    <img src="manual/fig_00_cover.png" alt="Capa do Manual ECTO DS com Nintendo DSi XL">
-    <figcaption><span>FIG 00 // CAPA &amp; ESPECIFICAÇÕES DO MOTOR DSP</span><span>RETRO WAVETABLE WORKSTATION</span></figcaption>
+    <img src="manual/fig_00_cover.png" alt="ECTO DS Instruction Manual Cover with Nintendo DSi XL">
+    <figcaption><span>FIG 00 // COVER &amp; DSP ENGINE SPECS</span><span>RETRO WAVETABLE WORKSTATION</span></figcaption>
   </figure>
 
-  <nav class="toc" aria-label="Índice do Manual">
-    <a href="#hw">01.0 HARDWARE &amp; CONTROLES</a>
-    <a href="#synth">02.0 SINTETIZADOR RETRÔ</a>
-    <a href="#pads">03.0 PADS ISOMÓRFICOS 8x6</a>
-    <a href="#seq64">04.0 SEQUENCIADOR SEQ64</a>
-    <a href="#ambient">05.0 COMPOSIÇÃO AMBIENT &amp; ARP</a>
-    <a href="#ref">06.0 TABELA DOS 12 MODOS &amp; SD</a>
+  <nav class="toc" aria-label="Manual Contents">
+    <a href="#hw">01.0 HARDWARE &amp; CONTROLS</a>
+    <a href="#synth">02.0 RETRO SYNTHESIZER</a>
+    <a href="#pads">03.0 ISOMORPHIC PADS 8x6</a>
+    <a href="#seq64">04.0 SEQ64 SEQUENCER</a>
+    <a href="#ambient">05.0 AMBIENT &amp; MULTI-ARP GUIDE</a>
+    <a href="#ref">06.0 12-MODE TABLE &amp; SD SAVE</a>
   </nav>
 
   <!-- 01.0 HARDWARE -->
   <section id="hw" class="chapter">
     <div class="chap-head">
-      <h2><span class="chap-num">01.0</span>HARDWARE &amp; CONTROLES FÍSICOS</h2>
+      <h2><span class="chap-num">01.0</span>HARDWARE &amp; PHYSICAL CONTROLS</h2>
       <span class="chap-tag">D-PAD · Y/X/A/B · L/R · SELECT · START</span>
     </div>
 
     <figure class="plate">
-      <img src="manual/fig_01_overview.png" alt="Diagrama físico do Nintendo DSi XL com setas numeradas">
-      <figcaption><span>FIG 01 // MAPA FÍSICO DO CONSOLE</span><span>8 ELEMENTOS PRINCIPAIS</span></figcaption>
+      <img src="manual/fig_01_overview.png" alt="Physical map of Nintendo DSi XL with numbered arrows">
+      <figcaption><span>FIG 01 // CONSOLE PHYSICAL MAP</span><span>8 MAIN CONTROLS</span></figcaption>
     </figure>
 
     <div class="grid-2">
       <div class="box">
-        <h3>Fluxo Rápido de Mãos (Sintetizador)</h3>
+        <h3>Two-Hand Synth Workflow</h3>
         <ul class="clean">
-          <li><strong>Mão Esquerda (<kbd>↑</kbd> <kbd>←</kbd> <kbd>→</kbd> <kbd>↓</kbd>):</strong> escolhe um dos 4 knobs da coluna esquerda (<code>VOLUME</code>, <code>PAGE</code>, <code>PRESET</code>, <code>ALGO</code>).</li>
-          <li><strong>Mão Direita (<kbd>Y</kbd> <kbd>X</kbd> <kbd>A</kbd> <kbd>B</kbd>):</strong> escolhe um dos 4 parâmetros exibidos no rodapé da tela superior.</li>
-          <li><strong>Bumpers (<kbd>L</kbd> / <kbd>R</kbd>):</strong> diminuem ou aumentam o knob selecionado. Segurar ajusta de forma contínua; segurar <kbd>SELECT</kbd> + <kbd>L</kbd>/<kbd>R</kbd> dá salto rápido de <code>±8</code>.</li>
-          <li><strong><kbd>START</kbd>:</strong> inicia ou para o sequenciador de 64 steps a qualquer momento.</li>
+          <li><strong>Left Hand (<kbd>↑</kbd> <kbd>←</kbd> <kbd>→</kbd> <kbd>↓</kbd>):</strong> chooses one of the 4 left-column knobs (<code>VOLUME</code>, <code>PAGE</code>, <code>PRESET</code>, <code>ALGO</code>).</li>
+          <li><strong>Right Hand (<kbd>Y</kbd> <kbd>X</kbd> <kbd>A</kbd> <kbd>B</kbd>):</strong> chooses one of the 4 contextual parameters along the bottom of the top display.</li>
+          <li><strong>Bumpers (<kbd>L</kbd> / <kbd>R</kbd>):</strong> decrease or increase the selected knob. Holding sweeps continuously; holding <kbd>SELECT</kbd> + <kbd>L</kbd>/<kbd>R</kbd> jumps fast by <code>±8</code>.</li>
+          <li><strong><kbd>START</kbd>:</strong> starts or stops the 64-step sequencer at any time.</li>
         </ul>
       </div>
       <div class="box">
-        <h3>Atalhos Essenciais do Sistema</h3>
+        <h3>Essential System Shortcuts</h3>
         <ul class="clean">
-          <li><kbd class="orange">SELECT</kbd> <strong>(toque rápido):</strong> alterna a tela inferior para os <strong>Pads Isomórficos 8×6</strong> (48 pads).</li>
-          <li><kbd>SELECT</kbd> + <kbd>START</kbd>: <strong>saída limpa e segura</strong> de volta ao TWiLight Menu++ (encerra áudio ARM7 e DMA sem travar).</li>
-          <li><kbd>A</kbd> / <kbd>B</kbd> / <kbd>START</kbd> / <strong>Toque</strong> na abertura: pula a animação inicial Level Beat + ECTO DS.</li>
+          <li><kbd class="orange">SELECT</kbd> <strong>(quick tap):</strong> switches the bottom screen to the <strong>8×6 Isomorphic Pads</strong> (48 pads).</li>
+          <li><kbd>SELECT</kbd> + <kbd>START</kbd>: <strong>clean safe exit</strong> back to TWiLight Menu++ (stops ARM7 audio and DMA cleanly).</li>
+          <li><kbd>A</kbd> / <kbd>B</kbd> / <kbd>START</kbd> / <strong>Touch</strong> on boot: skips the Level Beat + ECTO DS startup animation.</li>
         </ul>
         <div class="callout-note">
-          <strong>Nota sobre a tela tátil:</strong> o Nintendo DSi possui tela resistiva de <strong>1 toque simultâneo</strong>. Para acordes e camadas polifônicas, use o modo <strong>CHORD</strong>, o <strong>HOLD</strong> com Arpeggiator ou os steps longos do <strong>SEQ64</strong>.
+          <strong>Touchscreen note:</strong> Nintendo DSi uses a <strong>single-touch resistive panel</strong>. To play chords and polyphonic layers, use <strong>CHORD</strong> mode, <strong>HOLD</strong> with the Arpeggiator, or long polyphonic steps inside <strong>SEQ64</strong>.
         </div>
       </div>
     </div>
@@ -290,38 +290,38 @@
   <!-- 02.0 SYNTH DECK -->
   <section id="synth" class="chapter">
     <div class="chap-head">
-      <h2><span class="chap-num">02.0</span>SINTETIZADOR RETRÔ &amp; TECLADO</h2>
-      <span class="chap-tag">96 PRESETS · 6 CATEGORIAS · DUAL WAVETABLE</span>
+      <h2><span class="chap-num">02.0</span>RETRO SYNTHESIZER &amp; KEYBOARD</h2>
+      <span class="chap-tag">96 PRESETS · 6 CATEGORIES · DUAL WAVETABLE</span>
     </div>
 
     <figure class="plate">
-      <img src="manual/fig_02_synth_deck.png" alt="Interface retrô nas duas telas do DSi XL">
-      <figcaption><span>FIG 02 // VISOR SUPERIOR &amp; DECK DE TOQUE</span><span>PIANO 27 TECLAS + 12 MODOS</span></figcaption>
+      <img src="manual/fig_02_synth_deck.png" alt="Retro interface across both DSi XL screens">
+      <figcaption><span>FIG 02 // TOP DISPLAY &amp; TOUCH DECK</span><span>27-KEY PIANO + 12 MODES</span></figcaption>
     </figure>
 
     <div class="grid-2">
       <div class="box">
-        <h3>As 6 Categorias (Botão <code>vALGO</code>)</h3>
-        <p>Aperte <kbd>↓</kbd> no D-Pad para selecionar <code>vALGO</code> e use <kbd>L</kbd>/<kbd>R</kbd> para navegar pelas categorias no topo da tela:</p>
+        <h3>The 6 Categories (<code>vALGO</code> Knob)</h3>
+        <p>Press <kbd>↓</kbd> on the D-Pad to select <code>vALGO</code> and use <kbd>L</kbd>/<kbd>R</kbd> to switch categories across the top bar:</p>
         <table>
-          <thead><tr><th>Categoria</th><th>Qtd</th><th>Características</th></tr></thead>
+          <thead><tr><th>Category</th><th>Count</th><th>Sound Character</th></tr></thead>
           <tbody>
-            <tr><td><strong>LEAD</strong></td><td>12</td><td>Solos saw, sync, chip GB/NES e trance</td></tr>
-            <tr><td><strong>BASS</strong></td><td>12</td><td>Reese, Acid 303, 808 sub, donk e neuro</td></tr>
-            <tr><td><strong>PAD</strong></td><td>24</td><td>Atmosferas longas, Juno, CS80, coral e tape lo-fi</td></tr>
-            <tr><td><strong>PLUCK</strong></td><td>12</td><td>Harpa, kalimba, marimba, sino FM e pizzicato</td></tr>
-            <tr><td><strong>PIANO</strong></td><td>12</td><td>Rhodes, DX7 EP, Wurlitzer, órgão e cravo</td></tr>
-            <tr><td><strong>SEQ</strong></td><td>24</td><td>Presets com <strong>Arpeggiator multi-nota ligado</strong></td></tr>
+            <tr><td><strong>LEAD</strong></td><td>12</td><td>Saw, hard sync, handheld chip, and trance leads</td></tr>
+            <tr><td><strong>BASS</strong></td><td>12</td><td>Reese, Acid 303, 808 sub, donk, and neuro basses</td></tr>
+            <tr><td><strong>PAD</strong></td><td>24</td><td>Lush atmospheres, vintage poly strings, choir, tape lo-fi</td></tr>
+            <tr><td><strong>PLUCK</strong></td><td>12</td><td>Harp, kalimba, marimba, FM bell, and pizzicato</td></tr>
+            <tr><td><strong>PIANO</strong></td><td>12</td><td>Electric pianos, Wurlitzer, drawbar organ, harpsichord</td></tr>
+            <tr><td><strong>SEQ</strong></td><td>24</td><td>Presets with <strong>multi-note Arpeggiator enabled</strong></td></tr>
           </tbody>
         </table>
       </div>
       <div class="box">
-        <h3>Faixa 3 &amp; Teclado de 27 Teclas</h3>
+        <h3>Strip 3 &amp; 27-Key Piano</h3>
         <ul class="clean">
-          <li><strong><kbd>OCT-</kbd> / <kbd>OCT+</kbd>:</strong> desloca a extensão do teclado de <code>-3</code> a <code>+3</code> oitavas (LEDs mostram o deslocamento).</li>
-          <li><strong><kbd>HOLD</kbd>:</strong> mantém as notas presas ao soltar a caneta/dedo. Com o Arpeggiator ligado, empilha <strong>até 8 notas</strong> tocadas em sequência!</li>
-          <li><strong><kbd class="orange">SEQ64</kbd>:</strong> abre a tela tátil dedicada de 64 steps estilo <em>drum machine</em>.</li>
-          <li><strong>Piano 27 Teclas:</strong> deslize a stylus horizontalmente para fazer <em>glissando</em> suave. Em <code>REC</code>, cada nota é gravada no step atual e avança o cursor.</li>
+          <li><strong><kbd>OCT-</kbd> / <kbd>OCT+</kbd>:</strong> shifts keyboard range from <code>-3</code> to <code>+3</code> octaves (LEDs show current offset).</li>
+          <li><strong><kbd>HOLD</kbd>:</strong> latches notes after lifting the stylus/finger. With Arpeggiator active, stacks <strong>up to 8 notes</strong> tapped in sequence!</li>
+          <li><strong><kbd class="orange">SEQ64</kbd>:</strong> opens the dedicated 64-step drum-machine touch screen.</li>
+          <li><strong>27-Key Piano:</strong> slide horizontally for smooth glissando. With <code>REC</code> armed, each note writes into the current step and advances automatically.</li>
         </ul>
       </div>
     </div>
@@ -330,33 +330,33 @@
   <!-- 03.0 ISOMORPHIC PADS 8x6 -->
   <section id="pads" class="chapter">
     <div class="chap-head">
-      <h2><span class="chap-num">03.0</span>PADS ISOMÓRFICOS 8x6</h2>
-      <span class="chap-tag">APERTE [SELECT] · 48 PADS · 7 ESCALAS</span>
+      <h2><span class="chap-num">03.0</span>ISOMORPHIC PADS 8x6</h2>
+      <span class="chap-tag">PRESS [SELECT] · 48 PADS · 7 SCALES</span>
     </div>
 
     <figure class="plate">
-      <img src="manual/fig_03_isomorphic_pads.png" alt="Grade de pads isomórficos 8x6 na tela inferior do DSi XL">
-      <figcaption><span>FIG 03 // GRADE DE PADS ISOMÓRFICOS 8x6 (C MINOR)</span><span>LAYOUT EM QUARTAS (+5 VERTICAL)</span></figcaption>
+      <img src="manual/fig_03_isomorphic_pads.png" alt="8x6 isomorphic pad grid on the bottom DSi XL screen">
+      <figcaption><span>FIG 03 // 8x6 ISOMORPHIC PAD GRID (C MINOR)</span><span>FOURTHS TUNING (+5 VERTICAL)</span></figcaption>
     </figure>
 
     <div class="grid-2">
       <div class="box">
-        <h3>Como Ler as Cores dos 48 Pads</h3>
+        <h3>Reading Pad Colors</h3>
         <ul class="clean">
-          <li><strong>Verde Teal + LED Âmbar:</strong> nota <strong>Tônica</strong> da escala selecionada (ex.: C2, C3, C4, C5).</li>
-          <li><strong>Creme Claro:</strong> notas naturais pertencentes à escala atual.</li>
-          <li><strong>Ardósia Escuro (Slate):</strong> notas cromáticas fora da escala (visível apenas no modo <code>CHROM</code>).</li>
-          <li><strong>Âmbar Dourado:</strong> notas travadas no <strong>Latch do HOLD + ARP</strong>.</li>
-          <li><strong>Coral / Ciano Claro:</strong> pad pressionado ao vivo / nota tocada agora pelo Arp.</li>
+          <li><strong>Teal + Amber LED:</strong> current scale <strong>Root</strong> note (e.g. C2, C3, C4, C5).</li>
+          <li><strong>Light Cream:</strong> natural notes inside the active scale.</li>
+          <li><strong>Dark Slate:</strong> chromatic accidentals outside the scale (shown only in <code>CHROM</code> mode).</li>
+          <li><strong>Amber Gold:</strong> notes latched in <strong>HOLD + ARP</strong>.</li>
+          <li><strong>Coral / Bright Cyan:</strong> live pressed pad / note currently triggered by Arp.</li>
         </ul>
       </div>
       <div class="box">
-        <h3>Por que usar o Modo Escala?</h3>
-        <p>Toque no seletor de escala na barra superior (ex.: <code>C CHROM</code> → <code>C MINOR</code>, <code>DORIAN</code>, <code>PNT MAJ</code>, <code>PNT MIN</code> ou <code>BLUES</code>):</p>
+        <h3>Why Use Scale Mode?</h3>
+        <p>Tap the scale selector in the top toolbar (e.g. <code>C CHROM</code> → <code>C MINOR</code>, <code>DORIAN</code>, <code>PNT MAJ</code>, <code>PNT MIN</code>, or <code>BLUES</code>):</p>
         <ul class="clean">
-          <li>Todas as <strong>48 posições</strong> passam a conter apenas notas harmônicas da escala — impossível errar a afinação ao improvisar!</li>
-          <li>O alcance sobe para <strong>mais de 3 oitavas inteiras</strong> de uma vez na mesma tela.</li>
-          <li>Tocar em <strong><kbd>KEYS</kbd></strong> (canto superior direito) ou dar novo toque rápido em <kbd>SELECT</kbd> retorna ao teclado piano padrão.</li>
+          <li>All <strong>48 pads</strong> map exclusively to in-key harmonic notes — impossible to hit a sour note while jamming!</li>
+          <li>Total range expands to <strong>over 3 full octaves</strong> on screen at once.</li>
+          <li>Tap <strong><kbd>KEYS</kbd></strong> (top-right corner) or quickly tap <kbd>SELECT</kbd> again to return to the standard piano keyboard.</li>
         </ul>
       </div>
     </div>
@@ -365,39 +365,39 @@
   <!-- 04.0 SEQ64 -->
   <section id="seq64" class="chapter">
     <div class="chap-head">
-      <h2><span class="chap-num">04.0</span>SEQUENCIADOR SEQ64 &amp; NOTAS LONGAS</h2>
-      <span class="chap-tag">64 STEPS · DURAÇÃO POR STEP · ESTILO DRUM MACHINE</span>
+      <h2><span class="chap-num">04.0</span>SEQ64 SEQUENCER &amp; LONG NOTES</h2>
+      <span class="chap-tag">64 STEPS · PER-STEP LENGTH · DRUM-MACHINE STYLE</span>
     </div>
 
     <figure class="plate">
-      <img src="manual/fig_04_seq64_drum.png" alt="Tela tatil do sequenciador de 64 steps SEQ64">
-      <figcaption><span>FIG 04 // TELA TÁTIL SEQ64 EM MODO DRUM MACHINE</span><span>PAGINAS 01-16 A 49-64 + FAIXAS ===</span></figcaption>
+      <img src="manual/fig_04_seq64_drum.png" alt="SEQ64 64-step drum-machine touch screen">
+      <figcaption><span>FIG 04 // SEQ64 DRUM-MACHINE TOUCH DECK</span><span>PAGES 01-16 TO 49-64 + === BARS</span></figcaption>
     </figure>
 
     <div class="grid-2">
       <div class="box">
-        <h3>Comandos Físicos na Tela <code>SEQ64</code></h3>
+        <h3>Hardware Controls in <code>SEQ64</code></h3>
         <table>
-          <thead><tr><th>Botão</th><th>Ação no Sequenciador</th></tr></thead>
+          <thead><tr><th>Button</th><th>Sequencer Action</th></tr></thead>
           <tbody>
-            <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Move o cursor âmbar pelos <strong>64 steps</strong> (muda de página automaticamente).</td></tr>
-            <tr><td><kbd class="orange">A</kbd></td><td><strong>Adicionar / Ativar step</strong> (toca preview da nota e expande o loop se preciso).</td></tr>
-            <tr><td><kbd class="orange">Y</kbd></td><td><strong>Apagar step</strong> (limpa nota, duração longa e accent).</td></tr>
-            <tr><td><kbd class="orange">X</kbd></td><td><strong>Ciclar Duração Longa</strong>: <code>1 → 2 → 4 → 8 → 16 → 32</code> steps (mostra <code>X4</code> e faixa <code>===</code>).</td></tr>
-            <tr><td><kbd>B</kbd></td><td><strong>Alternar Accent</strong> (volume máximo 127, marcado por quadrado âmbar).</td></tr>
-            <tr><td><kbd>L</kbd> / <kbd>R</kbd></td><td>Muda a altura da nota por <strong>semitom</strong> (segure <kbd>SELECT</kbd> + <kbd>L</kbd>/<kbd>R</kbd> para <strong>±1 oitava</strong>).</td></tr>
+            <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Moves the amber cursor across <strong>64 steps</strong> (switches pages automatically).</td></tr>
+            <tr><td><kbd class="orange">A</kbd></td><td><strong>Add / Activate step</strong> (plays note preview and expands loop length if needed).</td></tr>
+            <tr><td><kbd class="orange">Y</kbd></td><td><strong>Delete step</strong> (clears note, long length, and accent).</td></tr>
+            <tr><td><kbd class="orange">X</kbd></td><td><strong>Cycle Long Duration</strong>: <code>1 → 2 → 4 → 8 → 16 → 32</code> steps (shows <code>X4</code> badge and <code>===</code> bar).</td></tr>
+            <tr><td><kbd>B</kbd></td><td><strong>Toggle Accent</strong> (max velocity 127, marked with amber square).</td></tr>
+            <tr><td><kbd>L</kbd> / <kbd>R</kbd></td><td>Shifts pitch by <strong>semitone</strong> (hold <kbd>SELECT</kbd> + <kbd>L</kbd>/<kbd>R</kbd> for <strong>±1 octave</strong>).</td></tr>
           </tbody>
         </table>
       </div>
       <div class="box">
-        <h3>Botões Táteis do <code>SEQ64</code></h3>
+        <h3><code>SEQ64</code> Touchscreen Buttons</h3>
         <ul class="clean">
-          <li><strong><kbd>PLAY</kbd> / <kbd>STOP</kbd>:</strong> inicia ou interrompe a reprodução do padrão.</li>
-          <li><strong><kbd>REC</kbd>:</strong> arma gravação em tempo real se voltar às teclas.</li>
-          <li><strong><kbd>L:16..64</kbd>:</strong> alterna o comprimento do loop entre <code>16</code>, <code>32</code>, <code>48</code> e <code>64</code> steps.</li>
-          <li><strong><kbd>D:1S..32S</kbd>:</strong> mesmo atalho do botão <kbd>X</kbd> para definir notas longas na tela.</li>
-          <li><strong><kbd>CHD</kbd>:</strong> faz o step disparar o acorde completo configurado no modo <code>SEL</code>.</li>
-          <li><strong>Toque nos Pads (1..16):</strong> 1º toque seleciona o step; 2º toque no step selecionado liga ou desliga rapidamente.</li>
+          <li><strong><kbd>PLAY</kbd> / <kbd>STOP</kbd>:</strong> starts or stops pattern playback.</li>
+          <li><strong><kbd>REC</kbd>:</strong> arms live step recording if returning to keys.</li>
+          <li><strong><kbd>L:16..64</kbd>:</strong> cycles total loop length across <code>16</code>, <code>32</code>, <code>48</code>, and <code>64</code> steps.</li>
+          <li><strong><kbd>D:1S..32S</kbd>:</strong> touchscreen shortcut matching <kbd>X</kbd> to set long note length.</li>
+          <li><strong><kbd>CHD</kbd>:</strong> triggers the full chord configured in <code>SEL</code> mode on this step.</li>
+          <li><strong>Tap Pads (1..16):</strong> 1st tap selects the step; 2nd tap on the selected step toggles it on/off.</li>
         </ul>
       </div>
     </div>
@@ -406,30 +406,30 @@
   <!-- 05.0 AMBIENT + ARP -->
   <section id="ambient" class="chapter">
     <div class="chap-head">
-      <h2><span class="chap-num">05.0</span>GUIA PRÁTICO: MÚSICA AMBIENT &amp; MULTI-ARP</h2>
-      <span class="chap-tag">PRESERVAÇÃO DE RELEASE · LATCH DE 8 NOTAS</span>
+      <h2><span class="chap-num">05.0</span>PRACTICAL GUIDE: AMBIENT &amp; MULTI-ARP</h2>
+      <span class="chap-tag">RELEASE TAIL PRESERVATION · 8-NOTE LATCH</span>
     </div>
 
     <div class="grid-2">
       <div class="box">
-        <h3>Receita 1: Paisagem Sonora Longa no <code>SEQ64</code></h3>
+        <h3>Recipe 1: Long Ambient Soundscape on <code>SEQ64</code></h3>
         <ol class="steps">
-          <li>Escolha um preset <strong>PAD</strong> (ex.: <code>P25 LUSH PAD</code>, <code>P27 CS80 BLAD</code> ou <code>P40 CATHEDRAL</code>).</li>
-          <li>Toque em <strong><kbd>ENV</kbd></strong> e suba <code>ATK1</code> (ex.: 45) e <code>REL1</code> (ex.: 105–120).</li>
-          <li>Toque em <strong><kbd class="orange">SEQ64</kbd></strong> e ajuste <code>L:64</code> na barra superior.</li>
-          <li>Selecione o Step <code>01</code> e aperte <kbd>X</kbd> até aparecer <code>X8</code> (ou <code>X16</code>). Use <kbd>L</kbd>/<kbd>R</kbd> para escolher a nota grave. Ative <code>CHD</code> se quiser acordes abertos.</li>
-          <li>Avance até o Step <code>17</code> (aba <code>17-32</code>) e insira outra nota de <code>X8</code> ou <code>X16</code>.</li>
-          <li>Dê <kbd>START</kbd>: como cada voz possui seu próprio temporizador de <em>gate</em>, <strong>os passos novos não cortam a cauda longa do passo anterior!</strong></li>
+          <li>Pick a <strong>PAD</strong> preset (e.g. <code>P25 LUSH PAD</code>, <code>P27 CS80 BLAD</code>, or <code>P40 CATHEDRAL</code>).</li>
+          <li>Open <strong><kbd>ENV</kbd></strong> and raise <code>ATK1</code> (e.g. 45) and <code>REL1</code> (e.g. 105–120).</li>
+          <li>Tap <strong><kbd class="orange">SEQ64</kbd></strong> and set loop length to <code>L:64</code> on the top bar.</li>
+          <li>Select Step <code>01</code> and press <kbd>X</kbd> until <code>X8</code> (or <code>X16</code>) shows. Dial a bass note with <kbd>L</kbd>/<kbd>R</kbd> and tap <code>CHD</code> for wide pads.</li>
+          <li>Move to Step <code>17</code> (tab <code>17-32</code>) and enter another <code>X8</code> or <code>X16</code> sustained note.</li>
+          <li>Press <kbd>START</kbd>: because each voice owns its own gate timer, <strong>new steps never chop off the long release tail of earlier notes!</strong></li>
         </ol>
       </div>
       <div class="box">
-        <h3>Receita 2: Arpeggiator Multi-Nota com <code>HOLD</code></h3>
+        <h3>Recipe 2: Multi-Note Arpeggiator with <code>HOLD</code></h3>
         <ol class="steps">
-          <li>Selecione a categoria <code>SEQ</code> (presets <code>P73–P96</code> já vêm com <code>ARP ON</code>) ou toque duas vezes no botão <strong><kbd>ARP</kbd></strong> para ligar o LED âmbar.</li>
-          <li>Ative <strong><kbd>HOLD</kbd></strong> (ou entre nos Pads 8×6 com <kbd>SELECT</kbd> e ative <code>HLD*</code>).</li>
-          <li>Toque de <strong>2 a 8 notas</strong> uma de cada vez (ex.: <code>C3</code>, <code>G3</code>, <code>B3</code>, <code>D4</code>). As teclas travadas acendem em âmbar e o arpeggiator toca todas em loop.</li>
-          <li>Em <strong><kbd>ARP</kbd></strong>, experimente alternar o modo (<code>UP</code>, <code>DOWN</code>, <code>UP/DN</code>, <code>RAND</code>, <code>ORDER</code>) e a divisão (<code>1/8</code>, <code>1/16</code>, <code>1/32</code>).</li>
-          <li>Se desligar o chord e tocar apenas 1 nota com <code>ARP ON</code>, o ECTO DS expande automaticamente <strong>Tônica + Quinta + Oitava</strong> para manter o movimento vivo.</li>
+          <li>Select the <code>SEQ</code> category (presets <code>P73–P96</code> ship with <code>ARP ON</code>) or tap <strong><kbd>ARP</kbd></strong> twice to light its amber LED.</li>
+          <li>Turn on <strong><kbd>HOLD</kbd></strong> (or enter 8×6 Pads with <kbd>SELECT</kbd> and tap <code>HLD*</code>).</li>
+          <li>Tap <strong>2 to 8 notes</strong> one at a time (e.g. <code>C3</code>, <code>G3</code>, <code>B3</code>, <code>D4</code>). Latched keys stay lit in amber and arpeggiate continuously.</li>
+          <li>Inside <strong><kbd>ARP</kbd></strong>, switch patterns (<code>UP</code>, <code>DOWN</code>, <code>UP/DN</code>, <code>RAND</code>, <code>ORDER</code>) and divisions (<code>1/8</code>, <code>1/16</code>, <code>1/32</code>).</li>
+          <li>With chord off and only 1 key held while <code>ARP ON</code>, ECTO DS automatically expands <strong>Root + Fifth + Octave</strong> to keep the groove moving.</li>
         </ol>
       </div>
     </div>
@@ -438,15 +438,15 @@
   <!-- 06.0 REFERENCE -->
   <section id="ref" class="chapter">
     <div class="chap-head">
-      <h2><span class="chap-num">06.0</span>REFERÊNCIA DOS 12 MODOS &amp; CARTÃO SD</h2>
-      <span class="chap-tag">BANCO SD:/ECTO_DS/BANK.BIN · HARDWARE AUDIO SPEC</span>
+      <h2><span class="chap-num">06.0</span>12-MODE REFERENCE &amp; SD CARD</h2>
+      <span class="chap-tag">BANK SD:/ECTO_DS/BANK.BIN · AUDIO ENGINE SPEC</span>
     </div>
 
     <table>
       <thead>
         <tr>
-          <th>Botão</th>
-          <th>Páginas</th>
+          <th>Button</th>
+          <th>Pages</th>
           <th>Knob Y</th>
           <th>Knob X</th>
           <th>Knob A</th>
@@ -468,8 +468,8 @@
     </table>
 
     <div class="box">
-      <h3>Persistência Segura no Cartão SD (Nintendo DSi)</h3>
-      <p>Ao tocar em <strong><kbd>SAVE</kbd></strong> (ou usar o modo <code>SAVE</code> com <kbd>X</kbd> + <kbd>R</kbd>), o banco completo com todos os <strong>96 presets + 24 padrões de 64 steps</strong> é gravado de forma atômica em <code>sd:/ecto_ds/bank.bin</code>. Ao iniciar o app novamente pelo TWiLight Menu++, seus patches são carregados automaticamente.</p>
+      <h3>Atomic SD Card Persistence (Nintendo DSi)</h3>
+      <p>Tapping <strong><kbd>SAVE</kbd></strong> (or using <code>SAVE</code> mode with <kbd>X</kbd> + <kbd>R</kbd>) atomically writes the entire bank of <strong>96 presets + 24 64-step sequences</strong> to <code>sd:/ecto_ds/bank.bin</code>. Next time you launch ECTO DS from TWiLight Menu++, your custom patches load automatically.</p>
     </div>
   </section>
 
