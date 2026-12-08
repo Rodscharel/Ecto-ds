@@ -3,9 +3,9 @@
 #include "sequencer.h"
 #include <string.h>
 
-DTCM_BSS SynthVoice g_voices[SHRUB_MAX_VOICES];
-DTCM_BSS static int16_t g_wt1_cur[SHRUB_WT_SIZE];
-DTCM_BSS static int16_t g_wt2_cur[SHRUB_WT_SIZE];
+DTCM_BSS SynthVoice g_voices[ECTO_MAX_VOICES];
+DTCM_BSS static int16_t g_wt1_cur[ECTO_WT_SIZE];
+DTCM_BSS static int16_t g_wt2_cur[ECTO_WT_SIZE];
 
 static inline int32_t clamp32(int32_t v, int32_t lo, int32_t hi) {
     if (v < lo) return lo;
@@ -54,20 +54,20 @@ static inline uint32_t apply_detune_inc(int8_t semi, int8_t detune, uint8_t note
 
 /* Pre-blend 2 adjacent wavetable frames into zero-wait-state DTCM (once per 64-sample sub-block) */
 static ITCM_CODE void cache_wt_frame(int16_t *dst, uint8_t wt_idx, uint8_t pos_0_127) {
-    uint8_t wi = (uint8_t)(wt_idx & (SHRUB_NUM_WAVETABLES - 1u));
+    uint8_t wi = (uint8_t)(wt_idx & (ECTO_NUM_WAVETABLES - 1u));
     if (pos_0_127 >= 127u) {
-        memcpy(dst, g_wavetables[wi][SHRUB_WT_FRAMES - 1u], SHRUB_WT_SIZE * sizeof(int16_t));
+        memcpy(dst, g_wavetables[wi][ECTO_WT_FRAMES - 1u], ECTO_WT_SIZE * sizeof(int16_t));
         return;
     }
-    uint32_t scaled = (uint32_t)pos_0_127 * (SHRUB_WT_FRAMES - 1u);
+    uint32_t scaled = (uint32_t)pos_0_127 * (ECTO_WT_FRAMES - 1u);
     uint8_t f0 = (uint8_t)(scaled >> 7);
-    if (f0 >= SHRUB_WT_FRAMES - 1u) f0 = SHRUB_WT_FRAMES - 2u;
+    if (f0 >= ECTO_WT_FRAMES - 1u) f0 = ECTO_WT_FRAMES - 2u;
     uint8_t f1 = (uint8_t)(f0 + 1u);
     int32_t frac = (int32_t)(scaled & 127u);
 
     const int16_t *t0 = g_wavetables[wi][f0];
     const int16_t *t1 = g_wavetables[wi][f1];
-    for (int i = 0; i < SHRUB_WT_SIZE; i++) {
+    for (int i = 0; i < ECTO_WT_SIZE; i++) {
         int32_t a = t0[i];
         int32_t b = t1[i];
         dst[i] = (int16_t)(a + (((b - a) * frac) >> 7));
@@ -77,7 +77,7 @@ static ITCM_CODE void cache_wt_frame(int16_t *dst, uint8_t wt_idx, uint8_t pos_0
 /* Single-cycle DTCM interpolated wavetable sample lookup */
 static inline int32_t wt_dtcm_q15(const int16_t *tbl, uint32_t phase32) {
     uint32_t idx  = phase32 >> 25; /* 0..127 */
-    uint32_t next = (idx + 1u) & (SHRUB_WT_SIZE - 1u);
+    uint32_t next = (idx + 1u) & (ECTO_WT_SIZE - 1u);
     int32_t  s0   = tbl[idx];
     int32_t  s1   = tbl[next];
     int32_t  frac = (int32_t)((phase32 >> 17) & 255u);
@@ -182,7 +182,7 @@ void synth_init(SynthEngine *s) {
     s->arp_dir = 1;
     s->limiter_env = 32768;
     s->master_smooth_q8 = ((int32_t)s->bank.master_vol * 256) >> 7;
-    s->delay_cur_samples = 600 + (((int32_t)s->bank.live_patch.fx_delay_time * (SHRUB_DELAY_LEN - 800)) >> 7);
+    s->delay_cur_samples = 600 + (((int32_t)s->bank.live_patch.fx_delay_time * (ECTO_DELAY_LEN - 800)) >> 7);
 }
 
 int synth_note_on(SynthEngine *s, uint8_t note, uint8_t vel) {
@@ -194,20 +194,20 @@ int synth_note_on(SynthEngine *s, uint8_t note, uint8_t vel) {
         chosen = 0;
     } else {
         /* Reuse an existing voice only if it is actively holding the same note */
-        for (int i = 0; i < SHRUB_MAX_VOICES; i++) {
+        for (int i = 0; i < ECTO_MAX_VOICES; i++) {
             if (g_voices[i].active && g_voices[i].gate && g_voices[i].note == note) {
                 chosen = i;
                 break;
             }
         }
         if (chosen < 0) {
-            for (int i = 0; i < SHRUB_MAX_VOICES; i++) {
+            for (int i = 0; i < ECTO_MAX_VOICES; i++) {
                 if (!g_voices[i].active) { chosen = i; break; }
             }
         }
         if (chosen < 0) {
             int32_t best_score = 0x7FFFFFFF;
-            for (int i = 0; i < SHRUB_MAX_VOICES; i++) {
+            for (int i = 0; i < ECTO_MAX_VOICES; i++) {
                 int32_t score = (g_voices[i].gate ? (1 << 29) : 0) + (g_voices[i].env1.level >> 2);
                 if (score < best_score) {
                     best_score = score;
@@ -262,7 +262,7 @@ int synth_note_on(SynthEngine *s, uint8_t note, uint8_t vel) {
 }
 
 void synth_voice_off(SynthEngine *s, int voice_idx) {
-    if (voice_idx < 0 || voice_idx >= SHRUB_MAX_VOICES) return;
+    if (voice_idx < 0 || voice_idx >= ECTO_MAX_VOICES) return;
     s->voice_gate_left[voice_idx] = 0u;
     SynthVoice *v = &g_voices[voice_idx];
     if (v->active && v->gate) {
@@ -273,7 +273,7 @@ void synth_voice_off(SynthEngine *s, int voice_idx) {
 }
 
 void synth_note_off(SynthEngine *s, uint8_t note) {
-    for (int i = 0; i < SHRUB_MAX_VOICES; i++) {
+    for (int i = 0; i < ECTO_MAX_VOICES; i++) {
         SynthVoice *v = &g_voices[i];
         if (v->active && v->gate && v->note == note) {
             s->voice_gate_left[i] = 0u;
@@ -285,7 +285,7 @@ void synth_note_off(SynthEngine *s, uint8_t note) {
 }
 
 void synth_all_notes_off(SynthEngine *s) {
-    for (int i = 0; i < SHRUB_MAX_VOICES; i++) {
+    for (int i = 0; i < ECTO_MAX_VOICES; i++) {
         s->voice_gate_left[i] = 0u;
         SynthVoice *v = &g_voices[i];
         v->gate = false;
@@ -321,7 +321,7 @@ ITCM_CODE void synth_render_block(SynthEngine *s, int16_t *out_stereo, int frame
     int32_t  lfo_depth     = (int32_t)p->lfo_depth;
     int32_t  macro_off     = ((int32_t)p->macro_val - 64) >> 1;
     uint32_t ch_inc        = g_lfo_rate_lut[(p->fx_chorus_rate >> 1) & 127];
-    int32_t  delay_target  = 600 + (((int32_t)p->fx_delay_time * (SHRUB_DELAY_LEN - 800)) >> 7);
+    int32_t  delay_target  = 600 + (((int32_t)p->fx_delay_time * (ECTO_DELAY_LEN - 800)) >> 7);
     int32_t  delay_fb_q8   = ((int32_t)p->fx_delay_fb * 210) >> 7;
     int32_t  delay_mix_q8  = ((int32_t)p->fx_delay_mix * 205) >> 7;
     int32_t  chorus_mix_q8 = ((int32_t)p->fx_chorus_mix * 205) >> 7;
@@ -445,7 +445,7 @@ ITCM_CODE void synth_render_block(SynthEngine *s, int16_t *out_stereo, int frame
             if (s->declick_r > -8 && s->declick_r < 8) s->declick_r = 0;
 
             /* Render 4 Polyphonic Voices (100% DTCM wavetables + LUTs + SVF) */
-            for (int vi = 0; vi < SHRUB_MAX_VOICES; vi++) {
+            for (int vi = 0; vi < ECTO_MAX_VOICES; vi++) {
                 SynthVoice *v = &g_voices[vi];
                 if (!v->active) continue;
 
@@ -618,29 +618,29 @@ ITCM_CODE void synth_render_block(SynthEngine *s, int16_t *out_stereo, int frame
                 uint32_t dl_q8 = (90u << 8) + (uint32_t)((lfo_cl + 32768) >> 2);
                 uint32_t dr_q8 = (90u << 8) + (uint32_t)((lfo_cr + 32768) >> 2);
 
-                uint32_t il0 = (s->chorus_wr - (dl_q8 >> 8)) & (SHRUB_CHORUS_LEN - 1u);
-                uint32_t il1 = (il0 - 1u) & (SHRUB_CHORUS_LEN - 1u);
+                uint32_t il0 = (s->chorus_wr - (dl_q8 >> 8)) & (ECTO_CHORUS_LEN - 1u);
+                uint32_t il1 = (il0 - 1u) & (ECTO_CHORUS_LEN - 1u);
                 int32_t  fl  = (int32_t)(dl_q8 & 255u);
                 int32_t  cl_smp = s->chorus_buf_l[il0] + (((s->chorus_buf_l[il1] - s->chorus_buf_l[il0]) * fl) >> 8);
 
-                uint32_t ir0 = (s->chorus_wr - (dr_q8 >> 8)) & (SHRUB_CHORUS_LEN - 1u);
-                uint32_t ir1 = (ir0 - 1u) & (SHRUB_CHORUS_LEN - 1u);
+                uint32_t ir0 = (s->chorus_wr - (dr_q8 >> 8)) & (ECTO_CHORUS_LEN - 1u);
+                uint32_t ir1 = (ir0 - 1u) & (ECTO_CHORUS_LEN - 1u);
                 int32_t  fr  = (int32_t)(dr_q8 & 255u);
                 int32_t  cr_smp = s->chorus_buf_r[ir0] + (((s->chorus_buf_r[ir1] - s->chorus_buf_r[ir0]) * fr) >> 8);
 
                 mix_l += (cl_smp * chorus_mix_q8) >> 8;
                 mix_r += (cr_smp * chorus_mix_q8) >> 8;
-                s->chorus_wr = (s->chorus_wr + 1u) & (SHRUB_CHORUS_LEN - 1u);
+                s->chorus_wr = (s->chorus_wr + 1u) & (ECTO_CHORUS_LEN - 1u);
             }
 
             /* FX3: Stereo Ping-Pong Delay (skipped when idle and silent) */
             if (use_delay) {
-                uint32_t d_rd = (s->delay_wr - (uint32_t)delay_samples) & (SHRUB_DELAY_LEN - 1u);
+                uint32_t d_rd = (s->delay_wr - (uint32_t)delay_samples) & (ECTO_DELAY_LEN - 1u);
                 int32_t dl = s->delay_buf_l[d_rd];
                 int32_t dr = s->delay_buf_r[d_rd];
                 s->delay_buf_l[s->delay_wr] = clamp16(mix_l + ((dr * delay_fb_q8) >> 8));
                 s->delay_buf_r[s->delay_wr] = clamp16(mix_r + ((dl * delay_fb_q8) >> 8));
-                s->delay_wr = (s->delay_wr + 1u) & (SHRUB_DELAY_LEN - 1u);
+                s->delay_wr = (s->delay_wr + 1u) & (ECTO_DELAY_LEN - 1u);
 
                 delay_energy += (uint32_t)((dl < 0 ? -dl : dl) + (dr < 0 ? -dr : dr));
                 if (delay_mix_q8 > 0) {
@@ -668,8 +668,8 @@ ITCM_CODE void synth_render_block(SynthEngine *s, int16_t *out_stereo, int frame
             out_stereo[idx_out + 1] = out_r;
 
             if ((s->scope_decim++ & 1u) == 0) {
-                s->scope_buf[s->scope_wr & (SHRUB_SCOPE_LEN - 1u)] = (int16_t)((out_l + out_r) >> 1);
-                s->scope_wr = (uint8_t)((s->scope_wr + 1u) & (SHRUB_SCOPE_LEN - 1u));
+                s->scope_buf[s->scope_wr & (ECTO_SCOPE_LEN - 1u)] = (int16_t)((out_l + out_r) >> 1);
+                s->scope_wr = (uint8_t)((s->scope_wr + 1u) & (ECTO_SCOPE_LEN - 1u));
             }
         }
 
@@ -681,7 +681,7 @@ ITCM_CODE void synth_render_block(SynthEngine *s, int16_t *out_stereo, int frame
     }
 
     uint8_t active_mask = 0;
-    for (int i = 0; i < SHRUB_MAX_VOICES; i++) {
+    for (int i = 0; i < ECTO_MAX_VOICES; i++) {
         if (g_voices[i].active) active_mask |= (uint8_t)(1u << i);
     }
     s->active_voices_mask = active_mask;

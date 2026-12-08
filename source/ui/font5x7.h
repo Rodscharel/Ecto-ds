@@ -1,5 +1,5 @@
-#ifndef SHRUB_FONT5X7_H
-#define SHRUB_FONT5X7_H
+#ifndef ECTO_FONT5X7_H
+#define ECTO_FONT5X7_H
 
 #include <stdint.h>
 
@@ -73,4 +73,4 @@ static const uint8_t FONT5X7[64][5] = {
     {0x40,0x40,0x40,0x40,0x40}  /* 95 '_' */
 };
 
-#endif /* SHRUB_FONT5X7_H */
+#endif /* ECTO_FONT5X7_H */

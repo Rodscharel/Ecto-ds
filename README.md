@@ -75,7 +75,7 @@ Top LCD view of the 64-step sequencer highlighting long sustained notes (`===` /
 - **ARM9/TWL Binary Metrics:**
   - `dsp.arm.c.o`: **0** software division (`__aeabi_*div*`) or floating-point (`__aeabi_f*`/`__aeabi_d*`) symbols.
   - `.itcm`: `11,632 bytes` (`32 KB` limit) | `.sbss` (DTCM): `5,432 bytes` (`16 KB` limit).
-  - `ecto_ds.nds`: `358,400 bytes`, `Banner CRC 0..3 (OK)`, `Logo CRC (OK)`, `Header CRC (OK)`, `TWL flags 0x01`.
+  - `ecto_ds.nds`: `357,376 bytes`, `Banner CRC 0..3 (OK)`, `Logo CRC (OK)`, `Header CRC (OK)`, `TWL flags 0x01`.
 
 ---
 

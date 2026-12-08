@@ -1,5 +1,5 @@
-#ifndef SHRUB_DSP_H
-#define SHRUB_DSP_H
+#ifndef ECTO_DSP_H
+#define ECTO_DSP_H
 
 #include "params.h"
 #include "wavetables.h"
@@ -10,9 +10,9 @@
 extern "C" {
 #endif
 
-#define SHRUB_SCOPE_LEN    256
-#define SHRUB_CHORUS_LEN   512
-#define SHRUB_DELAY_LEN    8192
+#define ECTO_SCOPE_LEN    256
+#define ECTO_CHORUS_LEN   512
+#define ECTO_DELAY_LEN    8192
 
 typedef enum {
     ENV_IDLE = 0,
@@ -56,7 +56,7 @@ typedef struct {
 } SynthVoice;
 
 /* 4 polyphonic voices stored in ARM9 zero-wait-state DTCM */
-extern SynthVoice g_voices[SHRUB_MAX_VOICES];
+extern SynthVoice g_voices[ECTO_MAX_VOICES];
 
 typedef struct SynthEngine {
     PatchBank  bank;
@@ -73,14 +73,14 @@ typedef struct SynthEngine {
     int32_t    pink_acc;
 
     /* Stereo Chorus ring buffer (2 KB) */
-    int16_t    chorus_buf_l[SHRUB_CHORUS_LEN];
-    int16_t    chorus_buf_r[SHRUB_CHORUS_LEN];
+    int16_t    chorus_buf_l[ECTO_CHORUS_LEN];
+    int16_t    chorus_buf_r[ECTO_CHORUS_LEN];
     uint32_t   chorus_wr;
     uint32_t   chorus_lfo_phase;
 
     /* Stereo Ping-Pong Delay ring buffer (32 KB) */
-    int16_t    delay_buf_l[SHRUB_DELAY_LEN];
-    int16_t    delay_buf_r[SHRUB_DELAY_LEN];
+    int16_t    delay_buf_l[ECTO_DELAY_LEN];
+    int16_t    delay_buf_r[ECTO_DELAY_LEN];
     uint32_t   delay_wr;
 
     /* Master Volume + De-click + DC blocker + Idle FX optimization state */
@@ -96,7 +96,7 @@ typedef struct SynthEngine {
     uint8_t    delay_tail_active;
 
     /* Live oscilloscope snapshot for Top Screen */
-    int16_t    scope_buf[SHRUB_SCOPE_LEN];
+    int16_t    scope_buf[ECTO_SCOPE_LEN];
     uint8_t    scope_wr;
     uint8_t    scope_decim;
 
@@ -110,7 +110,7 @@ typedef struct SynthEngine {
     uint8_t    last_arp_note;
     bool       seq_gate_open;
     uint32_t   gate_samples_left;
-    uint32_t   voice_gate_left[SHRUB_MAX_VOICES];
+    uint32_t   voice_gate_left[ECTO_MAX_VOICES];
 
     int8_t     held_key_idx;      /* -1 if none */
     uint8_t    held_base_note;
@@ -140,4 +140,4 @@ int16_t synth_eval_wt_frame_preview(uint8_t wt_idx, uint8_t frame_0_7, uint8_t s
 }
 #endif
 
-#endif /* SHRUB_DSP_H */
+#endif /* ECTO_DSP_H */

@@ -1,5 +1,5 @@
-#ifndef SHRUB_SEQUENCER_H
-#define SHRUB_SEQUENCER_H
+#ifndef ECTO_SEQUENCER_H
+#define ECTO_SEQUENCER_H
 
 #include "dsp.h"
 
@@ -20,4 +20,4 @@ void seq_tick_samples(SynthEngine *s, uint32_t num_samples);
 }
 #endif
 
-#endif /* SHRUB_SEQUENCER_H */
+#endif /* ECTO_SEQUENCER_H */

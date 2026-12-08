@@ -65,15 +65,15 @@ static void analyze_pcm(const int16_t *buf, int total_samples, double *out_rms, 
 
 static void test_all_96_presets_clean_audio(void) {
     static SynthEngine s;
-    static int16_t buf[SHRUB_SAMPLE_RATE];
+    static int16_t buf[ECTO_SAMPLE_RATE];
 
-    for (int p = 0; p < SHRUB_NUM_PRESETS; p++) {
+    for (int p = 0; p < ECTO_NUM_PRESETS; p++) {
         synth_init(&s);
         bank_load_preset(&s.bank, (uint16_t)p);
         s.bank.live_patch.arp_on = 0;
         synth_note_on(&s, 60, 115);
 
-        int frames = SHRUB_SAMPLE_RATE / 2;
+        int frames = ECTO_SAMPLE_RATE / 2;
         for (int off = 0; off < frames; off += 256) {
             int n = (frames - off > 256) ? 256 : (frames - off);
             if (off > frames / 2) synth_note_off(&s, 60);
@@ -95,9 +95,9 @@ static void test_all_96_presets_clean_audio(void) {
 
 static void test_all_24_seq_presets_multi_note_arp(void) {
     static SynthEngine s;
-    static int16_t buf[SHRUB_SAMPLE_RATE * 4];
+    static int16_t buf[ECTO_SAMPLE_RATE * 4];
 
-    for (int idx = 72; idx < SHRUB_NUM_PRESETS; idx++) {
+    for (int idx = 72; idx < ECTO_NUM_PRESETS; idx++) {
         synth_init(&s);
         bank_load_preset(&s.bank, (uint16_t)idx);
         assert(s.bank.presets[idx].arp_on == 1);
@@ -111,7 +111,7 @@ static void test_all_24_seq_presets_multi_note_arp(void) {
         int transitions = 0;
         uint8_t prev_note = 255;
 
-        int frames = (SHRUB_SAMPLE_RATE * 3) / 2; /* 1.5 seconds */
+        int frames = (ECTO_SAMPLE_RATE * 3) / 2; /* 1.5 seconds */
         for (int off = 0; off < frames; off += 64) {
             int n = (frames - off > 64) ? 64 : (frames - off);
             synth_render_block(&s, &buf[off * 2], n);
@@ -265,7 +265,7 @@ static void test_arpeggiator_exhaustive_matrix(void) {
 
 static void test_dsp_stress_anti_noise(void) {
     static SynthEngine s;
-    static int16_t buf[SHRUB_SAMPLE_RATE];
+    static int16_t buf[ECTO_SAMPLE_RATE];
 
     /* 1. Filter sweep across cutoff 0..127 at max reso=127, drive=100 for all 5 filter types */
     for (int ft = 0; ft < FLT_COUNT; ft++) {
@@ -335,7 +335,7 @@ static void test_dsp_stress_anti_noise(void) {
 
 static void test_cpu_benchmark_and_wav_export(const char *out_dir) {
     static SynthEngine s;
-    static int16_t wav_buf[SHRUB_SAMPLE_RATE * 4 * 2]; /* 4 seconds stereo demo */
+    static int16_t wav_buf[ECTO_SAMPLE_RATE * 4 * 2]; /* 4 seconds stereo demo */
     static int16_t bench_buf[512 * 2];
 
     /* CPU Benchmark: 10 seconds worst-case 4-voice LP24 + FM + Chorus + Delay */
@@ -355,7 +355,7 @@ static void test_cpu_benchmark_and_wav_export(const char *out_dir) {
     synth_note_on(&s, 67, 120);
 
     clock_t t0 = clock();
-    int total_frames = SHRUB_SAMPLE_RATE * 10;
+    int total_frames = ECTO_SAMPLE_RATE * 10;
     for (int off = 0; off < total_frames; off += 512) {
         synth_render_block(&s, bench_buf, 512);
     }
@@ -367,7 +367,7 @@ static void test_cpu_benchmark_and_wav_export(const char *out_dir) {
     synth_init(&s);
     bank_load_preset(&s.bank, 79); /* P80 TRANCE GT */
     seq_trigger_key_down(&s, 0, 48);
-    int demo_frames = SHRUB_SAMPLE_RATE * 4;
+    int demo_frames = ECTO_SAMPLE_RATE * 4;
     for (int off = 0; off < demo_frames; off += 256) {
         synth_render_block(&s, &wav_buf[off * 2], 256);
     }
@@ -378,7 +378,7 @@ static void test_cpu_benchmark_and_wav_export(const char *out_dir) {
 
     char wav_path[512];
     snprintf(wav_path, sizeof(wav_path), "%s/v5_arp_demo.wav", out_dir);
-    save_wav_stereo16(wav_path, wav_buf, demo_frames, SHRUB_SAMPLE_RATE);
+    save_wav_stereo16(wav_path, wav_buf, demo_frames, ECTO_SAMPLE_RATE);
     printf("[PASS] Exported 4s Multi-Note Arp WAV demo (%s, RMS=%.1f, Peak=%d).\n", wav_path, rms, peak);
 }
 
@@ -468,63 +468,63 @@ static void test_ui_chrome_split_and_export(const char *out_dir) {
     synth_init(&s);
     ui_init(&ui);
 
-    /* Verify SELECT+R fast step does NOT toggle Push grid */
+    /* Verify SELECT+R fast step does NOT toggle Turchese grid */
     ui_update(&ui, &s, KEY_SELECT | KEY_R, KEY_SELECT | KEY_R, false, 0, 0);
     ui_update(&ui, &s, 0, 0, false, 0, 0);
-    assert(ui.push_grid_mode == false);
+    assert(ui.turchese_grid_mode == false);
 
-    /* Verify SELECT+START combo flag prevents Push toggle */
+    /* Verify SELECT+START combo flag prevents Turchese toggle */
     ui_update(&ui, &s, KEY_SELECT | KEY_START, KEY_SELECT | KEY_START, false, 0, 0);
     ui_update(&ui, &s, 0, 0, false, 0, 0);
-    assert(ui.push_grid_mode == false);
+    assert(ui.turchese_grid_mode == false);
 
-    /* Clean SELECT tap toggles push_grid_mode ON and OFF */
+    /* Clean SELECT tap toggles turchese_grid_mode ON and OFF */
     ui_update(&ui, &s, KEY_SELECT, KEY_SELECT, false, 0, 0);
     ui_update(&ui, &s, 0, 0, false, 0, 0);
-    assert(ui.push_grid_mode == true);
+    assert(ui.turchese_grid_mode == true);
     ui_update(&ui, &s, KEY_SELECT, KEY_SELECT, false, 0, 0);
     ui_update(&ui, &s, 0, 0, false, 0, 0);
-    assert(ui.push_grid_mode == false);
+    assert(ui.turchese_grid_mode == false);
 
-    /* Re-enter Push grid mode for full geometry/audio/visual checks */
+    /* Re-enter Turchese grid mode for full geometry/audio/visual checks */
     ui_update(&ui, &s, KEY_SELECT, KEY_SELECT, false, 0, 0);
     ui_update(&ui, &s, 0, 0, false, 0, 0);
-    assert(ui.push_grid_mode == true);
+    assert(ui.turchese_grid_mode == true);
 
-    for (int i = 0; i < PUSH_BTN_COUNT; i++) {
-        const UiRectBtn *pb = ui_get_push_bar_rect(i);
+    for (int i = 0; i < TURCHESE_BTN_COUNT; i++) {
+        const UiRectBtn *pb = ui_get_turchese_bar_rect(i);
         assert(pb != NULL);
-        assert(ui_hit_test_push_bar(pb->x + pb->w / 2, pb->y + pb->h / 2) == i);
+        assert(ui_hit_test_turchese_bar(pb->x + pb->w / 2, pb->y + pb->h / 2) == i);
     }
 
     /* Check Chromatic 4ths across all 48 pads (+1 horiz, +5 vert up) */
     s.bank.live_patch.scale_type = SCALE_CHROM;
-    for (int i = 0; i < PUSH_NUM_PADS; i++) {
-        PushPadGeom pg;
-        ui_get_push_pad_geom(&ui, &s, i, &pg);
-        assert(ui_hit_test_push_pad(pg.x + pg.w / 2, pg.y + pg.h / 2) == i);
+    for (int i = 0; i < TURCHESE_NUM_PADS; i++) {
+        TurchesePadGeom pg;
+        ui_get_turchese_pad_geom(&ui, &s, i, &pg);
+        assert(ui_hit_test_turchese_pad(pg.x + pg.w / 2, pg.y + pg.h / 2) == i);
         if ((i % 8) < 7) {
-            PushPadGeom p_right;
-            ui_get_push_pad_geom(&ui, &s, i + 1, &p_right);
+            TurchesePadGeom p_right;
+            ui_get_turchese_pad_geom(&ui, &s, i + 1, &p_right);
             assert(p_right.midi_note == pg.midi_note + 1);
         }
         if ((i / 8) > 0) {
-            PushPadGeom p_up;
-            ui_get_push_pad_geom(&ui, &s, i - 8, &p_up);
+            TurchesePadGeom p_up;
+            ui_get_turchese_pad_geom(&ui, &s, i - 8, &p_up);
             assert(p_up.midi_note == pg.midi_note + 5);
         }
     }
-    /* Highlight pad 20 (E3) on Chromatic Push screenshot */
-    PushPadGeom pg_chrom;
-    ui_get_push_pad_geom(&ui, &s, 20, &pg_chrom);
+    /* Highlight pad 20 (E3) on Chromatic Turchese screenshot */
+    TurchesePadGeom pg_chrom;
+    ui_get_turchese_pad_geom(&ui, &s, 20, &pg_chrom);
     ui_update(&ui, &s, 0, 0, true, (uint16_t)(pg_chrom.x + 10), (uint16_t)(pg_chrom.y + 10));
     render_bottom_screen(fb_bot, &ui, &s);
-    snprintf(path, sizeof(path), "%s/v5_bot_push_chrom.ppm", out_dir); save_ppm(path, fb_bot);
+    snprintf(path, sizeof(path), "%s/v5_bot_turchese_chrom.ppm", out_dir); save_ppm(path, fb_bot);
     ui_update(&ui, &s, 0, 0, false, 0, 0);
 
     /* Tap SCALE bar button to cycle CHROM -> MAJOR -> MINOR, then HOLD + 3 pads for Arp */
-    const UiRectBtn *pscale = ui_get_push_bar_rect(PUSH_BTN_SCALE);
-    const UiRectBtn *phold  = ui_get_push_bar_rect(PUSH_BTN_HOLD);
+    const UiRectBtn *pscale = ui_get_turchese_bar_rect(TURCHESE_BTN_SCALE);
+    const UiRectBtn *phold  = ui_get_turchese_bar_rect(TURCHESE_BTN_HOLD);
     ui_update(&ui, &s, 0, 0, true, (uint16_t)(pscale->x + 10), (uint16_t)(pscale->y + 5));
     ui_update(&ui, &s, 0, 0, false, 0, 0);
     assert(s.bank.live_patch.scale_type == SCALE_MAJOR);
@@ -533,9 +533,9 @@ static void test_ui_chrome_split_and_export(const char *out_dir) {
     assert(s.bank.live_patch.scale_type == SCALE_MINOR);
 
     /* Check In-Key note span >= 36 semitones across all 48 pads */
-    PushPadGeom p_lo, p_hi;
-    ui_get_push_pad_geom(&ui, &s, 40, &p_lo); /* bottom-left */
-    ui_get_push_pad_geom(&ui, &s, 7,  &p_hi); /* top-right */
+    TurchesePadGeom p_lo, p_hi;
+    ui_get_turchese_pad_geom(&ui, &s, 40, &p_lo); /* bottom-left */
+    ui_get_turchese_pad_geom(&ui, &s, 7,  &p_hi); /* top-right */
     assert((int)p_hi.midi_note - (int)p_lo.midi_note >= 36);
 
     s.bank.live_patch.arp_on = 1;
@@ -546,14 +546,14 @@ static void test_ui_chrome_split_and_export(const char *out_dir) {
     /* Tap 3 pads in C Minor to latch them and press a 4th pad live */
     int latch_pads[3] = { 32, 34, 27 };
     for (int k = 0; k < 3; k++) {
-        PushPadGeom pg;
-        ui_get_push_pad_geom(&ui, &s, latch_pads[k], &pg);
+        TurchesePadGeom pg;
+        ui_get_turchese_pad_geom(&ui, &s, latch_pads[k], &pg);
         ui_update(&ui, &s, 0, 0, true, (uint16_t)(pg.x + 10), (uint16_t)(pg.y + 10));
         ui_update(&ui, &s, 0, 0, false, 0, 0);
     }
     assert(s.arp_latch_count == 3);
-    PushPadGeom pg_act;
-    ui_get_push_pad_geom(&ui, &s, 18, &pg_act);
+    TurchesePadGeom pg_act;
+    ui_get_turchese_pad_geom(&ui, &s, 18, &pg_act);
     ui_update(&ui, &s, 0, 0, true, (uint16_t)(pg_act.x + 10), (uint16_t)(pg_act.y + 10));
     double sum_sq = 0.0;
     for (int b = 0; b < 12; b++) {
@@ -562,14 +562,14 @@ static void test_ui_chrome_split_and_export(const char *out_dir) {
     }
     assert(sqrt(sum_sq / (12.0 * 512.0)) > 100.0);
     render_bottom_screen(fb_bot, &ui, &s);
-    snprintf(path, sizeof(path), "%s/v5_bot_push_inkey.ppm", out_dir); save_ppm(path, fb_bot);
+    snprintf(path, sizeof(path), "%s/v5_bot_turchese_inkey.ppm", out_dir); save_ppm(path, fb_bot);
 
-    /* Verify KEYS bar button exits Push grid back to standard deck */
+    /* Verify KEYS bar button exits Turchese grid back to standard deck */
     ui_update(&ui, &s, 0, 0, false, 0, 0);
-    const UiRectBtn *pback = ui_get_push_bar_rect(PUSH_BTN_BACK);
+    const UiRectBtn *pback = ui_get_turchese_bar_rect(TURCHESE_BTN_BACK);
     ui_update(&ui, &s, 0, 0, true, (uint16_t)(pback->x + 10), (uint16_t)(pback->y + 5));
     ui_update(&ui, &s, 0, 0, false, 0, 0);
-    assert(ui.push_grid_mode == false);
+    assert(ui.turchese_grid_mode == false);
 
     printf("[PASS] Isomorphic Pads 8x6 mode (SELECT toggle, combos, 48 pads, Chrom/In-Key, HOLD Arp) + 10 PPM renders verified.\n");
 }
@@ -589,7 +589,7 @@ static void test_64step_long_note_ambient_and_seq_deck(const char *out_dir) {
     s.bank.bpm = 120;
     s.bank.seq_len = 64;
     memset(s.bank.seq, 0, sizeof(s.bank.seq));
-    for (int i = 0; i < SHRUB_SEQ_STEPS; i++) s.bank.seq[i].len = 1;
+    for (int i = 0; i < ECTO_SEQ_STEPS; i++) s.bank.seq[i].len = 1;
 
     /* Step 0: C3 len=8; Step 4: G3 len=4; Step 20/40/60 test 64-step traversal */
     s.bank.seq[0].note = 48; s.bank.seq[0].active = 1; s.bank.seq[0].len = 8;
@@ -598,7 +598,7 @@ static void test_64step_long_note_ambient_and_seq_deck(const char *out_dir) {
     s.bank.seq[40].note = 64; s.bank.seq[40].active = 1; s.bank.seq[40].len = 1;
     s.bank.seq[60].note = 67; s.bank.seq[60].active = 1; s.bank.seq[60].len = 1;
 
-    uint32_t step_samples = ((uint32_t)SHRUB_SAMPLE_RATE * 60u) / (120u << 2);
+    uint32_t step_samples = ((uint32_t)ECTO_SAMPLE_RATE * 60u) / (120u << 2);
     seq_toggle_play(&s);
 
     /* Advance 5 steps (~1.25 beats): Step 4 (G3) has fired, Step 0 (C3, len=8) MUST STILL BE GATED! */
@@ -607,7 +607,7 @@ static void test_64step_long_note_ambient_and_seq_deck(const char *out_dir) {
     }
     bool c3_still_gated = false;
     bool g3_gated = false;
-    for (int v = 0; v < SHRUB_MAX_VOICES; v++) {
+    for (int v = 0; v < ECTO_MAX_VOICES; v++) {
         if (g_voices[v].active && g_voices[v].note == 48 && g_voices[v].gate) c3_still_gated = true;
         if (g_voices[v].active && g_voices[v].note == 55 && g_voices[v].gate) g3_gated = true;
     }
@@ -619,7 +619,7 @@ static void test_64step_long_note_ambient_and_seq_deck(const char *out_dir) {
         synth_render_block(&s, audio_tmp, 128);
     }
     bool c3_releasing_tail = false;
-    for (int v = 0; v < SHRUB_MAX_VOICES; v++) {
+    for (int v = 0; v < ECTO_MAX_VOICES; v++) {
         if (g_voices[v].active && g_voices[v].note == 48 && !g_voices[v].gate &&
             g_voices[v].env1.stage == ENV_RELEASE && g_voices[v].env1.level > 0) {
             c3_releasing_tail = true;

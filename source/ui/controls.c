@@ -71,23 +71,23 @@ static const KeyMapEntry PIANO_MAP[27] = {
 #define PIANO_Y_BOTTOM  191
 #define PIANO_BLACK_H   56
 
-/* Push 8x6 Grid Top Bar (y = 2..18, h = 17) */
-static const UiRectBtn PUSH_BAR_RECTS[PUSH_BTN_COUNT] = {
-    {   4, 2, 34, 17, "OCT-"  }, /* PUSH_BTN_OCT_MINUS */
-    {  40, 2, 34, 17, "OCT+"  }, /* PUSH_BTN_OCT_PLUS  */
-    {  76, 2, 42, 17, "HOLD"  }, /* PUSH_BTN_HOLD      */
-    { 120, 2, 82, 17, "SCALE" }, /* PUSH_BTN_SCALE     */
-    { 204, 2, 48, 17, "KEYS"  }  /* PUSH_BTN_BACK      */
+/* Turchese 8x6 Grid Top Bar (y = 2..18, h = 17) */
+static const UiRectBtn TURCHESE_BAR_RECTS[TURCHESE_BTN_COUNT] = {
+    {   4, 2, 34, 17, "OCT-"  }, /* TURCHESE_BTN_OCT_MINUS */
+    {  40, 2, 34, 17, "OCT+"  }, /* TURCHESE_BTN_OCT_PLUS  */
+    {  76, 2, 42, 17, "HOLD"  }, /* TURCHESE_BTN_HOLD      */
+    { 120, 2, 82, 17, "SCALE" }, /* TURCHESE_BTN_SCALE     */
+    { 204, 2, 48, 17, "KEYS"  }  /* TURCHESE_BTN_BACK      */
 };
 
-#define PUSH_GRID_X0   5
-#define PUSH_GRID_Y0   23
-#define PUSH_PAD_W     29
-#define PUSH_PAD_H     26
-#define PUSH_GAP_X     2
-#define PUSH_GAP_Y     2
+#define TURCHESE_GRID_X0   5
+#define TURCHESE_GRID_Y0   23
+#define TURCHESE_PAD_W     29
+#define TURCHESE_PAD_H     26
+#define TURCHESE_GAP_X     2
+#define TURCHESE_GAP_Y     2
 
-static const uint8_t PUSH_SCALE_DEGS[SCALE_COUNT][7] = {
+static const uint8_t TURCHESE_SCALE_DEGS[SCALE_COUNT][7] = {
     /* SCALE_CHROM (natural degrees highlight) */ { 0, 2, 4, 5, 7, 9, 11 },
     /* SCALE_MAJOR                             */ { 0, 2, 4, 5, 7, 9, 11 },
     /* SCALE_MINOR                             */ { 0, 2, 3, 5, 7, 8, 10 },
@@ -97,18 +97,18 @@ static const uint8_t PUSH_SCALE_DEGS[SCALE_COUNT][7] = {
     /* SCALE_BLUES                             */ { 0, 3, 5, 6, 7,10,  0 }
 };
 
-static const uint8_t PUSH_SCALE_LENS[SCALE_COUNT] = {
+static const uint8_t TURCHESE_SCALE_LENS[SCALE_COUNT] = {
     12, 7, 7, 7, 5, 5, 6
 };
 
-const UiRectBtn *ui_get_push_bar_rect(int btn_id) {
-    if (btn_id < 0 || btn_id >= PUSH_BTN_COUNT) return NULL;
-    return &PUSH_BAR_RECTS[btn_id];
+const UiRectBtn *ui_get_turchese_bar_rect(int btn_id) {
+    if (btn_id < 0 || btn_id >= TURCHESE_BTN_COUNT) return NULL;
+    return &TURCHESE_BAR_RECTS[btn_id];
 }
 
-int ui_hit_test_push_bar(int tx, int ty) {
-    for (int i = 0; i < PUSH_BTN_COUNT; i++) {
-        const UiRectBtn *b = &PUSH_BAR_RECTS[i];
+int ui_hit_test_turchese_bar(int tx, int ty) {
+    for (int i = 0; i < TURCHESE_BTN_COUNT; i++) {
+        const UiRectBtn *b = &TURCHESE_BAR_RECTS[i];
         if (tx >= b->x && tx < b->x + b->w && ty >= b->y && ty < b->y + b->h) {
             return i;
         }
@@ -116,18 +116,18 @@ int ui_hit_test_push_bar(int tx, int ty) {
     return BTN_NONE;
 }
 
-void ui_get_push_pad_geom(const UiState *ui, const SynthEngine *s, int pad_idx, PushPadGeom *out) {
+void ui_get_turchese_pad_geom(const UiState *ui, const SynthEngine *s, int pad_idx, TurchesePadGeom *out) {
     if (pad_idx < 0) pad_idx = 0;
-    if (pad_idx >= PUSH_NUM_PADS) pad_idx = PUSH_NUM_PADS - 1;
+    if (pad_idx >= TURCHESE_NUM_PADS) pad_idx = TURCHESE_NUM_PADS - 1;
 
-    int row_top = pad_idx / PUSH_COLS;
-    int col = pad_idx % PUSH_COLS;
-    int row_bot = (PUSH_ROWS - 1) - row_top;
+    int row_top = pad_idx / TURCHESE_COLS;
+    int col = pad_idx % TURCHESE_COLS;
+    int row_bot = (TURCHESE_ROWS - 1) - row_top;
 
-    out->x = (int16_t)(PUSH_GRID_X0 + col * (PUSH_PAD_W + PUSH_GAP_X));
-    out->y = (int16_t)(PUSH_GRID_Y0 + row_top * (PUSH_PAD_H + PUSH_GAP_Y));
-    out->w = PUSH_PAD_W;
-    out->h = PUSH_PAD_H;
+    out->x = (int16_t)(TURCHESE_GRID_X0 + col * (TURCHESE_PAD_W + TURCHESE_GAP_X));
+    out->y = (int16_t)(TURCHESE_GRID_Y0 + row_top * (TURCHESE_PAD_H + TURCHESE_GAP_Y));
+    out->w = TURCHESE_PAD_W;
+    out->h = TURCHESE_PAD_H;
 
     const SynthPatch *p = &s->bank.live_patch;
     uint8_t stype = p->scale_type % SCALE_COUNT;
@@ -144,17 +144,17 @@ void ui_get_push_pad_geom(const UiState *ui, const SynthEngine *s, int pad_idx, 
         int deg = semi % 12;
         is_root = (deg == 0);
         for (int i = 0; i < 7; i++) {
-            if (PUSH_SCALE_DEGS[SCALE_MAJOR][i] == deg) {
+            if (TURCHESE_SCALE_DEGS[SCALE_MAJOR][i] == deg) {
                 is_in_scale = true;
                 break;
             }
         }
     } else {
-        uint8_t len = PUSH_SCALE_LENS[stype];
+        uint8_t len = TURCHESE_SCALE_LENS[stype];
         int deg_idx = row_bot * 3 + col;
         int oct = deg_idx / (int)len;
         int step = deg_idx % (int)len;
-        midi = base + oct * 12 + (int)PUSH_SCALE_DEGS[stype][step];
+        midi = base + oct * 12 + (int)TURCHESE_SCALE_DEGS[stype][step];
         is_root = (step == 0);
         is_in_scale = true;
     }
@@ -166,17 +166,17 @@ void ui_get_push_pad_geom(const UiState *ui, const SynthEngine *s, int pad_idx, 
     out->is_in_scale = is_in_scale;
 }
 
-int ui_hit_test_push_pad(int tx, int ty) {
-    if (tx < PUSH_GRID_X0 || ty < PUSH_GRID_Y0) return -1;
-    int stride_x = PUSH_PAD_W + PUSH_GAP_X;
-    int stride_y = PUSH_PAD_H + PUSH_GAP_Y;
-    int col = (tx - PUSH_GRID_X0) / stride_x;
-    int row = (ty - PUSH_GRID_Y0) / stride_y;
-    if (col < 0 || col >= PUSH_COLS || row < 0 || row >= PUSH_ROWS) return -1;
-    int lx = (tx - PUSH_GRID_X0) - col * stride_x;
-    int ly = (ty - PUSH_GRID_Y0) - row * stride_y;
-    if (lx >= PUSH_PAD_W || ly >= PUSH_PAD_H) return -1;
-    return row * PUSH_COLS + col;
+int ui_hit_test_turchese_pad(int tx, int ty) {
+    if (tx < TURCHESE_GRID_X0 || ty < TURCHESE_GRID_Y0) return -1;
+    int stride_x = TURCHESE_PAD_W + TURCHESE_GAP_X;
+    int stride_y = TURCHESE_PAD_H + TURCHESE_GAP_Y;
+    int col = (tx - TURCHESE_GRID_X0) / stride_x;
+    int row = (ty - TURCHESE_GRID_Y0) / stride_y;
+    if (col < 0 || col >= TURCHESE_COLS || row < 0 || row >= TURCHESE_ROWS) return -1;
+    int lx = (tx - TURCHESE_GRID_X0) - col * stride_x;
+    int ly = (ty - TURCHESE_GRID_Y0) - row * stride_y;
+    if (lx >= TURCHESE_PAD_W || ly >= TURCHESE_PAD_H) return -1;
+    return row * TURCHESE_COLS + col;
 }
 
 const UiRectBtn *ui_get_button_rect(int btn_id) {
@@ -367,12 +367,12 @@ static void adjust_right_knob(UiState *ui, SynthEngine *s, int slot, int delta) 
 
     case MODE_EDIT:
         if (pg == 0) {
-            if (slot == 0) adj_u8(&p->osc1_wt, delta > 0 ? 1 : -1, 0, SHRUB_NUM_WAVETABLES - 1);
+            if (slot == 0) adj_u8(&p->osc1_wt, delta > 0 ? 1 : -1, 0, ECTO_NUM_WAVETABLES - 1);
             else if (slot == 1) adj_u8(&p->osc1_pos, delta, 0, 127);
             else if (slot == 2) adj_u8(&p->osc1_warp, delta > 0 ? 1 : -1, 0, WARP_COUNT - 1);
             else adj_u8(&p->osc1_warp_amt, delta, 0, 127);
         } else if (pg == 1) {
-            if (slot == 0) adj_u8(&p->osc2_wt, delta > 0 ? 1 : -1, 0, SHRUB_NUM_WAVETABLES - 1);
+            if (slot == 0) adj_u8(&p->osc2_wt, delta > 0 ? 1 : -1, 0, ECTO_NUM_WAVETABLES - 1);
             else if (slot == 1) adj_u8(&p->osc2_pos, delta, 0, 127);
             else if (slot == 2) adj_i8(&p->osc2_semi, delta > 0 ? 1 : -1, -24, 24);
             else adj_u8(&p->osc2_level, delta, 0, 127);
@@ -448,10 +448,10 @@ static void adjust_right_knob(UiState *ui, SynthEngine *s, int slot, int delta) 
         break;
 
     case MODE_SEQ: {
-        uint8_t step = s->seq_edit_step % SHRUB_SEQ_STEPS;
+        uint8_t step = s->seq_edit_step % ECTO_SEQ_STEPS;
         if (pg == 0) {
             if (slot == 0) {
-                int ns = ((int)s->seq_edit_step + (delta > 0 ? 1 : -1) + SHRUB_SEQ_STEPS) % SHRUB_SEQ_STEPS;
+                int ns = ((int)s->seq_edit_step + (delta > 0 ? 1 : -1) + ECTO_SEQ_STEPS) % ECTO_SEQ_STEPS;
                 s->seq_edit_step = (uint8_t)ns;
                 ui->seq_page = (uint8_t)(s->seq_edit_step / SEQ_PADS_PER_PAGE);
             } else if (slot == 1) {
@@ -463,11 +463,11 @@ static void adjust_right_knob(UiState *ui, SynthEngine *s, int slot, int delta) 
                 adj_u8(&s->bank.seq[step].note, delta > 0 ? 1 : -1, 24, 96);
             } else {
                 if (s->bank.seq[step].len < 1u) s->bank.seq[step].len = 1u;
-                adj_u8(&s->bank.seq[step].len, delta > 0 ? 1 : -1, 1, SHRUB_SEQ_STEPS);
+                adj_u8(&s->bank.seq[step].len, delta > 0 ? 1 : -1, 1, ECTO_SEQ_STEPS);
             }
         } else {
             if (slot == 0) adj_u8(&s->bank.bpm, delta, 40, 240);
-            else if (slot == 1) adj_u8(&s->bank.seq_len, delta > 0 ? 1 : -1, 1, SHRUB_SEQ_STEPS);
+            else if (slot == 1) adj_u8(&s->bank.seq_len, delta > 0 ? 1 : -1, 1, ECTO_SEQ_STEPS);
             else if (slot == 2) adj_u8(&p->arp_gate, delta, 15, 127);
             else {
                 uint8_t fl = (s->bank.seq[step].accent ? 1u : 0u) | (s->bank.seq[step].chord ? 2u : 0u);
@@ -561,7 +561,7 @@ void ui_init(UiState *ui) {
 static void ensure_step_in_seq_len(PatchBank *bank, uint8_t step) {
     if (step >= bank->seq_len) {
         uint8_t page_end = (uint8_t)(((step / SEQ_PADS_PER_PAGE) + 1u) * SEQ_PADS_PER_PAGE);
-        if (page_end > SHRUB_SEQ_STEPS) page_end = SHRUB_SEQ_STEPS;
+        if (page_end > ECTO_SEQ_STEPS) page_end = ECTO_SEQ_STEPS;
         bank->seq_len = page_end;
     }
 }
@@ -581,7 +581,7 @@ static void audition_step_note(SynthEngine *s, const SeqStep *st) {
     if (note < 12) note = 48;
     if (note > 108) note = 108;
     int vi = synth_note_on(s, note, st->accent ? 127 : 98);
-    if (vi >= 0 && vi < SHRUB_MAX_VOICES) {
+    if (vi >= 0 && vi < ECTO_MAX_VOICES) {
         s->voice_gate_left[vi] = 3600u; /* ~163 ms preview; releases into full ambient tail */
     }
 }
@@ -590,7 +590,7 @@ void ui_update(UiState *ui, SynthEngine *s, uint32_t k_down, uint32_t k_held,
                bool touching, uint16_t tx, uint16_t ty) {
     if (ui->save_toast_frames > 0) ui->save_toast_frames--;
 
-    /* 0. Track SELECT press so tap toggles Push 8x6 deck without colliding with SELECT+START or SELECT+L/R */
+    /* 0. Track SELECT press so tap toggles Turchese 8x6 deck without colliding with SELECT+START or SELECT+L/R */
     if (k_down & KEY_SELECT) {
         ui->select_was_held = true;
         ui->select_combo_used = false;
@@ -622,21 +622,21 @@ void ui_update(UiState *ui, SynthEngine *s, uint32_t k_down, uint32_t k_held,
 
     if (ui->seq_deck_mode) {
         /* Drum-Machine Controls: D-Pad navigates 64 steps; A=Add, Y=Delete, X=Length, B=Accent, L/R=Pitch */
-        int step = (int)(s->seq_edit_step % SHRUB_SEQ_STEPS);
+        int step = (int)(s->seq_edit_step % ECTO_SEQ_STEPS);
         bool moved = false;
-        if (k_down & KEY_LEFT)  { step = (step + SHRUB_SEQ_STEPS - 1) % SHRUB_SEQ_STEPS; moved = true; }
-        if (k_down & KEY_RIGHT) { step = (step + 1) % SHRUB_SEQ_STEPS; moved = true; }
-        if (k_down & KEY_UP)    { step = (step + SHRUB_SEQ_STEPS - 4) % SHRUB_SEQ_STEPS; moved = true; }
-        if (k_down & KEY_DOWN)  { step = (step + 4) % SHRUB_SEQ_STEPS; moved = true; }
+        if (k_down & KEY_LEFT)  { step = (step + ECTO_SEQ_STEPS - 1) % ECTO_SEQ_STEPS; moved = true; }
+        if (k_down & KEY_RIGHT) { step = (step + 1) % ECTO_SEQ_STEPS; moved = true; }
+        if (k_down & KEY_UP)    { step = (step + ECTO_SEQ_STEPS - 4) % ECTO_SEQ_STEPS; moved = true; }
+        if (k_down & KEY_DOWN)  { step = (step + 4) % ECTO_SEQ_STEPS; moved = true; }
         if (moved) {
             s->seq_edit_step = (uint8_t)step;
             ui->seq_page = (uint8_t)((step / SEQ_PADS_PER_PAGE) & 3);
         }
 
-        SeqStep *st = &s->bank.seq[s->seq_edit_step % SHRUB_SEQ_STEPS];
+        SeqStep *st = &s->bank.seq[s->seq_edit_step % ECTO_SEQ_STEPS];
         if (k_down & KEY_A) {
             if (st->note < 24 || st->note > 96) st->note = 48;
-            if (st->len < 1 || st->len > SHRUB_SEQ_STEPS) st->len = 1;
+            if (st->len < 1 || st->len > ECTO_SEQ_STEPS) st->len = 1;
             st->active = 1;
             ensure_step_in_seq_len(&s->bank, s->seq_edit_step);
             audition_step_note(s, st);
@@ -687,9 +687,9 @@ void ui_update(UiState *ui, SynthEngine *s, uint32_t k_down, uint32_t k_held,
         if (!ui->select_combo_used) {
             if (ui->seq_deck_mode) {
                 ui->seq_deck_mode = false;
-                ui->push_grid_mode = true;
+                ui->turchese_grid_mode = true;
             } else {
-                ui->push_grid_mode = !ui->push_grid_mode;
+                ui->turchese_grid_mode = !ui->turchese_grid_mode;
             }
             if (ui->active_key >= 0) {
                 ui->active_key = -1;
@@ -699,7 +699,7 @@ void ui_update(UiState *ui, SynthEngine *s, uint32_t k_down, uint32_t k_held,
         }
     }
 
-    /* 3. Touchscreen Input: SEQ64 Drum-Machine Deck OR Push 8x6 Deck OR Standard Deck */
+    /* 3. Touchscreen Input: SEQ64 Drum-Machine Deck OR Turchese 8x6 Deck OR Standard Deck */
     if (ui->seq_deck_mode) {
         if (touching) {
             bool fresh_tap = !ui->prev_touch;
@@ -710,7 +710,7 @@ void ui_update(UiState *ui, SynthEngine *s, uint32_t k_down, uint32_t k_held,
             ui->active_btn = (hit_bar != BTN_NONE) ? (int8_t)hit_bar : BTN_NONE;
 
             if (fresh_tap && hit_bar != BTN_NONE) {
-                SeqStep *st = &s->bank.seq[s->seq_edit_step % SHRUB_SEQ_STEPS];
+                SeqStep *st = &s->bank.seq[s->seq_edit_step % ECTO_SEQ_STEPS];
                 switch (hit_bar) {
                 case SEQ_BTN_PLAY:
                     seq_toggle_play(s);
@@ -752,7 +752,7 @@ void ui_update(UiState *ui, SynthEngine *s, uint32_t k_down, uint32_t k_held,
                     st->active = st->active ? 0u : 1u;
                     if (st->active) {
                         if (st->note < 24 || st->note > 96) st->note = 48;
-                        if (st->len < 1 || st->len > SHRUB_SEQ_STEPS) st->len = 1;
+                        if (st->len < 1 || st->len > ECTO_SEQ_STEPS) st->len = 1;
                         ensure_step_in_seq_len(&s->bank, step_idx);
                         audition_step_note(s, st);
                     }
@@ -764,31 +764,31 @@ void ui_update(UiState *ui, SynthEngine *s, uint32_t k_down, uint32_t k_held,
         } else {
             ui->active_btn = BTN_NONE;
         }
-    } else if (ui->push_grid_mode) {
+    } else if (ui->turchese_grid_mode) {
         if (touching) {
             bool fresh_tap = !ui->prev_touch;
-            int hit_bar = ui_hit_test_push_bar(tx, ty);
-            int hit_pad = ui_hit_test_push_pad(tx, ty);
+            int hit_bar = ui_hit_test_turchese_bar(tx, ty);
+            int hit_pad = ui_hit_test_turchese_pad(tx, ty);
 
             ui->active_btn = (hit_bar != BTN_NONE) ? (int8_t)hit_bar : BTN_NONE;
 
             if (fresh_tap && hit_bar != BTN_NONE) {
                 switch (hit_bar) {
-                case PUSH_BTN_OCT_MINUS:
+                case TURCHESE_BTN_OCT_MINUS:
                     if (ui->octave > -3) ui->octave--;
                     break;
-                case PUSH_BTN_OCT_PLUS:
+                case TURCHESE_BTN_OCT_PLUS:
                     if (ui->octave < 3) ui->octave++;
                     break;
-                case PUSH_BTN_HOLD:
+                case TURCHESE_BTN_HOLD:
                     seq_set_hold(s, !s->hold_active);
                     break;
-                case PUSH_BTN_SCALE:
+                case TURCHESE_BTN_SCALE:
                     s->bank.live_patch.scale_type = (uint8_t)((s->bank.live_patch.scale_type + 1u) % SCALE_COUNT);
                     seq_rebuild_arp_pool(s);
                     break;
-                case PUSH_BTN_BACK:
-                    ui->push_grid_mode = false;
+                case TURCHESE_BTN_BACK:
+                    ui->turchese_grid_mode = false;
                     ui->active_btn = BTN_NONE;
                     if (ui->active_key >= 0) {
                         ui->active_key = -1;
@@ -800,11 +800,11 @@ void ui_update(UiState *ui, SynthEngine *s, uint32_t k_down, uint32_t k_held,
                 }
             }
 
-            if (ui->push_grid_mode) {
+            if (ui->turchese_grid_mode) {
                 if (hit_pad >= 0) {
                     if (hit_pad != ui->active_key) {
-                        PushPadGeom pg;
-                        ui_get_push_pad_geom(ui, s, hit_pad, &pg);
+                        TurchesePadGeom pg;
+                        ui_get_turchese_pad_geom(ui, s, hit_pad, &pg);
                         ui->active_key = (int8_t)hit_pad;
                         seq_trigger_key_down(s, (int8_t)hit_pad, pg.midi_note);
                     }
@@ -891,7 +891,7 @@ void ui_update(UiState *ui, SynthEngine *s, uint32_t k_down, uint32_t k_held,
                 break;
             case BTN_SEQ_DECK:
                 ui->seq_deck_mode = true;
-                ui->push_grid_mode = false;
+                ui->turchese_grid_mode = false;
                 ui->mode = MODE_SEQ;
                 ui->seq_page = (uint8_t)((s->seq_edit_step / SEQ_PADS_PER_PAGE) & 3u);
                 ui->active_btn = BTN_NONE;
@@ -1066,19 +1066,19 @@ void ui_get_right_knob_info(const UiState *ui, const SynthEngine *s, int slot, K
 
     case MODE_SEQ: {
         static const char *FLAGS[4] = { "OFF", "ACC", "CHD", "A+C" };
-        uint8_t step = s->seq_edit_step % SHRUB_SEQ_STEPS;
+        uint8_t step = s->seq_edit_step % ECTO_SEQ_STEPS;
         const SeqStep *st = &s->bank.seq[step];
-        uint8_t st_len = st->len < 1 ? 1 : (st->len > SHRUB_SEQ_STEPS ? SHRUB_SEQ_STEPS : st->len);
+        uint8_t st_len = st->len < 1 ? 1 : (st->len > ECTO_SEQ_STEPS ? ECTO_SEQ_STEPS : st->len);
         char nb[4];
         if (pg == 0) {
-            if (slot == 0) { snprintf(b, sizeof(b), "%02d", step + 1); set_slot(out, "STEP", b, (step * 127) / (SHRUB_SEQ_STEPS - 1)); }
+            if (slot == 0) { snprintf(b, sizeof(b), "%02d", step + 1); set_slot(out, "STEP", b, (step * 127) / (ECTO_SEQ_STEPS - 1)); }
             else if (slot == 1) set_slot(out, "ON/OF", st->active ? "ON" : "OFF", st->active ? 127 : 0);
             else if (slot == 2) set_slot(out, "NOTE", note_get_name(st->note, nb), ((st->note - 24) * 127) / 72);
-            else { snprintf(b, sizeof(b), "%dS", st_len); set_slot(out, "NLEN", b, (st_len * 127) / SHRUB_SEQ_STEPS); }
+            else { snprintf(b, sizeof(b), "%dS", st_len); set_slot(out, "NLEN", b, (st_len * 127) / ECTO_SEQ_STEPS); }
         } else {
             uint8_t fl = (st->accent ? 1u : 0u) | (st->chord ? 2u : 0u);
             if (slot == 0) { snprintf(b, sizeof(b), "%d", s->bank.bpm); set_slot(out, "BPM", b, ((s->bank.bpm - 40) * 127) / 200); }
-            else if (slot == 1) { snprintf(b, sizeof(b), "%d", s->bank.seq_len); set_slot(out, "LEN", b, (s->bank.seq_len * 127) / SHRUB_SEQ_STEPS); }
+            else if (slot == 1) { snprintf(b, sizeof(b), "%d", s->bank.seq_len); set_slot(out, "LEN", b, (s->bank.seq_len * 127) / ECTO_SEQ_STEPS); }
             else if (slot == 2) {
                 if (p->arp_gate >= 126) set_slot(out, "GATE", "TIE", 127);
                 else { snprintf(b, sizeof(b), "%d", p->arp_gate); set_slot(out, "GATE", b, p->arp_gate); }
@@ -1096,7 +1096,7 @@ void ui_get_right_knob_info(const UiState *ui, const SynthEngine *s, int slot, K
         break;
 
     case MODE_SAVE:
-        if (slot == 0) { snprintf(b, sizeof(b), "P%02d", (s->bank.current_preset % SHRUB_NUM_PRESETS) + 1); set_slot(out, "SLOT", b, (s->bank.current_preset * 127) / (SHRUB_NUM_PRESETS - 1)); }
+        if (slot == 0) { snprintf(b, sizeof(b), "P%02d", (s->bank.current_preset % ECTO_NUM_PRESETS) + 1); set_slot(out, "SLOT", b, (s->bank.current_preset * 127) / (ECTO_NUM_PRESETS - 1)); }
         else if (slot == 1) set_slot(out, "SD", "R->SAV", 0);
         else if (slot == 2) set_slot(out, "COPY", "R->STR", 64);
         else set_slot(out, "INIT", "R->RST", 0);

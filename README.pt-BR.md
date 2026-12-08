@@ -75,7 +75,7 @@ Visor superior do sequenciador de 64 steps com destaque de notas longas (`===` /
 - **Métricas do Binário ARM9/TWL:**
   - `dsp.arm.c.o`: **0 símbolos** de divisão em software (`__aeabi_*div*`) ou ponto flutuante (`__aeabi_f*`/`__aeabi_d*`).
   - `.itcm`: `11.632 bytes` (limite `32 KB`) | `.sbss` (DTCM): `5.432 bytes` (limite `16 KB`).
-  - `ecto_ds.nds`: `358.400 bytes`, `Banner CRC 0..3 (OK)`, `Logo CRC (OK)`, `Header CRC (OK)`, `TWL flags 0x01`.
+  - `ecto_ds.nds`: `357.376 bytes`, `Banner CRC 0..3 (OK)`, `Logo CRC (OK)`, `Header CRC (OK)`, `TWL flags 0x01`.
 
 ---
 

@@ -58,7 +58,7 @@ static void play_chord_now(SynthEngine *s, const SynthPatch *p, uint8_t base_not
     build_chord_notes(p, base_note, notes, &cnt);
     for (uint8_t i = 0; i < cnt; i++) {
         int vi = synth_note_on(s, notes[i], vel);
-        if (gate_samples > 0u && vi >= 0 && vi < SHRUB_MAX_VOICES) {
+        if (gate_samples > 0u && vi >= 0 && vi < ECTO_MAX_VOICES) {
             s->voice_gate_left[vi] = gate_samples;
         }
     }
@@ -147,12 +147,12 @@ void seq_trigger_key_down(SynthEngine *s, int8_t key_idx, uint8_t midi_note) {
 
     if (s->seq_rec_arm) {
         uint8_t slen = s->bank.seq_len;
-        if (slen < 1 || slen > SHRUB_SEQ_STEPS) slen = 16;
+        if (slen < 1 || slen > ECTO_SEQ_STEPS) slen = 16;
         uint8_t st = s->seq_edit_step % slen;
         s->bank.seq[st].note = qnote;
         s->bank.seq[st].active = 1;
         s->bank.seq[st].chord = (p->chord_mode != CHORD_OFF) ? 1 : 0;
-        if (s->bank.seq[st].len < 1u || s->bank.seq[st].len > SHRUB_SEQ_STEPS) {
+        if (s->bank.seq[st].len < 1u || s->bank.seq[st].len > ECTO_SEQ_STEPS) {
             s->bank.seq[st].len = 1u;
         }
         s->seq_edit_step = (uint8_t)((st + 1u) % slen);
@@ -258,7 +258,7 @@ void seq_toggle_play(SynthEngine *s) {
         s->seq_gate_open = false;
     } else {
         s->seq_gate_open = false;
-        for (int i = 0; i < SHRUB_MAX_VOICES; i++) {
+        for (int i = 0; i < ECTO_MAX_VOICES; i++) {
             s->voice_gate_left[i] = 0u;
         }
         if (s->held_key_idx < 0 && !s->hold_active) {
@@ -278,7 +278,7 @@ void seq_tick_samples(SynthEngine *s, uint32_t num_samples) {
 
     /* Per-voice gate countdown (runs even when paused so step audition previews release cleanly) */
     bool any_voice_gated = false;
-    for (int vi = 0; vi < SHRUB_MAX_VOICES; vi++) {
+    for (int vi = 0; vi < ECTO_MAX_VOICES; vi++) {
         uint32_t rem = s->voice_gate_left[vi];
         if (rem > 0u) {
             if (rem <= num_samples) {
@@ -298,7 +298,7 @@ void seq_tick_samples(SynthEngine *s, uint32_t num_samples) {
 
     uint32_t bpm = s->bank.bpm < 40 ? 40 : (s->bank.bpm > 240 ? 240 : s->bank.bpm);
     uint32_t div_shift = seq_running ? 2u : (p->arp_div & 3u);
-    uint32_t step_samples = ((uint32_t)SHRUB_SAMPLE_RATE * 60u) / (bpm << div_shift);
+    uint32_t step_samples = ((uint32_t)ECTO_SAMPLE_RATE * 60u) / (bpm << div_shift);
     if (step_samples < 400u) step_samples = 400u;
 
     if (arp_running && s->seq_gate_open) {
@@ -321,13 +321,13 @@ void seq_tick_samples(SynthEngine *s, uint32_t num_samples) {
 
         if (seq_running) {
             uint8_t slen = s->bank.seq_len;
-            if (slen < 1 || slen > SHRUB_SEQ_STEPS) slen = 16;
+            if (slen < 1 || slen > ECTO_SEQ_STEPS) slen = 16;
             uint8_t idx = s->seq_cur_step % slen;
             const SeqStep *st = &s->bank.seq[idx];
             if (st->active) {
                 uint8_t step_len_steps = st->len;
                 if (step_len_steps < 1u) step_len_steps = 1u;
-                if (step_len_steps > SHRUB_SEQ_STEPS) step_len_steps = SHRUB_SEQ_STEPS;
+                if (step_len_steps > ECTO_SEQ_STEPS) step_len_steps = ECTO_SEQ_STEPS;
 
                 uint32_t frac = (step_samples * (uint32_t)(p->arp_gate < 15 ? 15 : p->arp_gate)) >> 7;
                 uint32_t step_gate;
@@ -349,7 +349,7 @@ void seq_tick_samples(SynthEngine *s, uint32_t num_samples) {
                     play_chord_now(s, p, (uint8_t)sn, vel, step_gate);
                 } else {
                     int vi = synth_note_on(s, (uint8_t)sn, vel);
-                    if (vi >= 0 && vi < SHRUB_MAX_VOICES) {
+                    if (vi >= 0 && vi < ECTO_MAX_VOICES) {
                         s->voice_gate_left[vi] = step_gate;
                     }
                 }

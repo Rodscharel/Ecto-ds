@@ -81,7 +81,7 @@ Homebrew nativo de **Nintendo DSi / DSi XL** desenvolvido pela **Level Beat**, v
 ## 05.0 Receitas: Música Ambient & Multi-Note Arp
 
 ### 1. Como criar composições Ambient com caudas longas (sem cortes)
-1. Escolha um preset de **`PAD`** (ex.: `P25 LUSH PAD`, `P27 CS80 BLAD` ou `P40 CATHEDRAL`).
+1. Escolha um preset de **`PAD`** (ex.: `P25 LUSH PAD`, `P27 ZAFFIRO` ou `P40 CATHEDRAL`).
 2. Em **`ENV`**, deixe ataque suave (`ATK1 ~ 45`) e *release* longo (`REL1 ~ 105–120`).
 3. Toque em **`SEQ64`** e coloque **`L:64`** na barra superior.
 4. No Step `01`, pressione **`X`** até marcar `X8` ou `X16`, escolha a nota com `L`/`R` e, se quiser acordes abertos, toque em **`CHD`**.

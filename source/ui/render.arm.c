@@ -9,24 +9,24 @@
 /* =========================================================================
  * RETRO SYNTH DESIGN TOKENS (Mustard / Industrial Teal / Coral / Obsidian)
  * ========================================================================= */
-#define KO_YELLOW      bgr555(224, 190,  58)
-#define KO_YELLOW_DK   bgr555(184, 152,  36)
+#define COL_GIALLO      bgr555(224, 190,  58)
+#define COL_OCRA   bgr555(184, 152,  36)
 
-#define KO_TEAL        bgr555( 66, 160, 152)
-#define KO_TEAL_HI     bgr555(116, 214, 204)
-#define KO_TEAL_DK     bgr555( 34,  96,  90)
+#define COL_OTTANIO        bgr555( 66, 160, 152)
+#define COL_ACQUAMARINA     bgr555(116, 214, 204)
+#define COL_PETROLIO     bgr555( 34,  96,  90)
 
-#define KO_CORAL       bgr555(235,  80,  74)
-#define KO_CORAL_HI    bgr555(255, 134, 128)
-#define KO_CORAL_DK    bgr555(162,  42,  38)
+#define COL_CORALLO       bgr555(235,  80,  74)
+#define COL_SALMONE    bgr555(255, 134, 128)
+#define COL_CARMINIO    bgr555(162,  42,  38)
 
-#define KO_INK         bgr555( 19,  27,  26)
-#define KO_SLATE       bgr555( 30,  42,  41)
-#define KO_SLATE_HI    bgr555( 52,  72,  70)
-#define KO_GRID        bgr555( 38,  54,  52)
-#define KO_CREAM       bgr555(245, 246, 240)
-#define KO_CREAM_SHD   bgr555(184, 192, 188)
-#define KO_AMBER       bgr555(248, 184,  58)
+#define COL_NERO         bgr555( 19,  27,  26)
+#define COL_ARDESIA       bgr555( 30,  42,  41)
+#define COL_PIOMBO    bgr555( 52,  72,  70)
+#define COL_ANTRACITE        bgr555( 38,  54,  52)
+#define COL_CREMA       bgr555(245, 246, 240)
+#define COL_PERLA   bgr555(184, 192, 188)
+#define COL_AMBRA       bgr555(248, 184,  58)
 
 static inline void put_px(uint16_t *fb, int x, int y, uint16_t c) {
     if ((unsigned)x < SCREEN_W && (unsigned)y < SCREEN_H) {
@@ -164,17 +164,17 @@ static const char *mode_get_name(UiMode m) {
 }
 
 /* Rounded Retro flat-tactile button */
-static void draw_ko_round_button(uint16_t *fb, int x, int y, int w, int h, int r,
+static void draw_ocra_round_button(uint16_t *fb, int x, int y, int w, int h, int r,
                                  const char *label, bool pressed, bool is_coral,
                                  bool is_dark, bool active_ring, uint16_t pip_col) {
     int dy = pressed ? 1 : 0;
-    uint16_t face  = is_coral ? KO_CORAL    : is_dark ? KO_SLATE    : KO_TEAL;
-    uint16_t hi    = is_coral ? KO_CORAL_HI : is_dark ? KO_SLATE_HI : KO_TEAL_HI;
-    uint16_t skirt = is_coral ? KO_CORAL_DK : is_dark ? KO_INK      : KO_TEAL_DK;
-    uint16_t fg    = (is_coral || is_dark) ? KO_CREAM : KO_INK;
+    uint16_t face  = is_coral ? COL_CORALLO    : is_dark ? COL_ARDESIA    : COL_OTTANIO;
+    uint16_t hi    = is_coral ? COL_SALMONE : is_dark ? COL_PIOMBO : COL_ACQUAMARINA;
+    uint16_t skirt = is_coral ? COL_CARMINIO : is_dark ? COL_NERO      : COL_PETROLIO;
+    uint16_t fg    = (is_coral || is_dark) ? COL_CREMA : COL_NERO;
 
     /* Soft rounded drop shadow */
-    fill_round_rect(fb, x + 1, y + 2, w - 1, h - 1, r, KO_YELLOW_DK);
+    fill_round_rect(fb, x + 1, y + 2, w - 1, h - 1, r, COL_OCRA);
 
     int bx = x, by = y + dy, bw = w, bh = h - 1;
     fill_round_rect(fb, bx, by, bw, bh, r, face);
@@ -182,10 +182,10 @@ static void draw_ko_round_button(uint16_t *fb, int x, int y, int w, int h, int r
     fill_rect(fb, bx + r, by + bh - 3, bw - 2 * r, 2, skirt);
     /* Top subtle highlight */
     fill_rect(fb, bx + r, by + 1, bw - 2 * r, 1, hi);
-    draw_round_rect(fb, bx, by, bw, bh, r, KO_INK);
+    draw_round_rect(fb, bx, by, bw, bh, r, COL_NERO);
 
     if (active_ring) {
-        draw_round_rect(fb, bx + 1, by + 1, bw - 2, bh - 3, r > 1 ? r - 1 : 1, KO_CREAM);
+        draw_round_rect(fb, bx + 1, by + 1, bw - 2, bh - 3, r > 1 ? r - 1 : 1, COL_CREMA);
     }
 
     if (pip_col != 0) {
@@ -198,17 +198,17 @@ static void draw_ko_round_button(uint16_t *fb, int x, int y, int w, int h, int r
 static void draw_lcd_grid(uint16_t *fb, int x, int y, int w, int h) {
     for (int gx = 1; gx < 6; gx++) {
         int px = x + (gx * w) / 6;
-        for (int py = y + 2; py < y + h - 2; py += 4) put_px(fb, px, py, KO_GRID);
+        for (int py = y + 2; py < y + h - 2; py += 4) put_px(fb, px, py, COL_ANTRACITE);
     }
     for (int gy = 1; gy < 4; gy++) {
         int py = y + (gy * h) / 4;
-        for (int px = x + 2; px < x + w - 2; px += 4) put_px(fb, px, py, KO_GRID);
+        for (int px = x + 2; px < x + w - 2; px += 4) put_px(fb, px, py, COL_ANTRACITE);
     }
 }
 
 static bool is_step_sustained(const PatchBank *bank, int step_idx) {
     int slen = bank->seq_len;
-    if (slen < 1 || slen > SHRUB_SEQ_STEPS) slen = 16;
+    if (slen < 1 || slen > ECTO_SEQ_STEPS) slen = 16;
     if (step_idx >= slen) return false;
     for (int d = 1; d < slen && d < 32; d++) {
         int prev = step_idx - d;
@@ -225,44 +225,44 @@ static bool is_step_sustained(const PatchBank *bank, int step_idx) {
 void render_top_lcd(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
     const int fx = 65, fy = 24, fw = 187, fh = 120;
     const int cx = fx + 3, cy = fy + 3, cw = fw - 6, ch = fh - 6; /* 181 x 114 */
-    fill_round_rect(fb, cx, cy, cw, ch, 4, KO_INK);
-    draw_round_rect(fb, cx, cy, cw, ch, 4, KO_TEAL_DK);
+    fill_round_rect(fb, cx, cy, cw, ch, 4, COL_NERO);
+    draw_round_rect(fb, cx, cy, cw, ch, 4, COL_PETROLIO);
 
     const SynthPatch *p = &s->bank.live_patch;
     uint8_t pg = ui->subpage[ui->mode] % ui_get_mode_page_count(ui->mode);
     char line[36];
 
     /* Top LCD status bar (rounded Slate header strip) */
-    fill_round_rect(fb, cx + 2, cy + 2, cw - 4, 14, 3, KO_SLATE);
-    snprintf(line, sizeof(line), "P%02d %-9s", (s->bank.current_preset % SHRUB_NUM_PRESETS) + 1, p->name);
-    draw_text(fb, cx + 4, cy + 5, line, KO_CREAM);
+    fill_round_rect(fb, cx + 2, cy + 2, cw - 4, 14, 3, COL_ARDESIA);
+    snprintf(line, sizeof(line), "P%02d %-9s", (s->bank.current_preset % ECTO_NUM_PRESETS) + 1, p->name);
+    draw_text(fb, cx + 4, cy + 5, line, COL_CREMA);
 
-    fill_round_rect(fb, cx + 84, cy + 3, 26, 12, 3, KO_CORAL);
-    draw_text_centered(fb, cx + 84, cy + 3, 26, 12, mode_get_name(ui->mode), KO_CREAM);
+    fill_round_rect(fb, cx + 84, cy + 3, 26, 12, 3, COL_CORALLO);
+    draw_text_centered(fb, cx + 84, cy + 3, 26, 12, mode_get_name(ui->mode), COL_CREMA);
 
     snprintf(line, sizeof(line), "O%+d", ui->octave);
-    draw_text(fb, cx + 112, cy + 5, line, KO_AMBER);
+    draw_text(fb, cx + 112, cy + 5, line, COL_AMBRA);
 
     if (s->seq_rec_arm) {
-        fill_round_rect(fb, cx + 131, cy + 3, 21, 12, 3, KO_CORAL);
-        draw_text_centered(fb, cx + 131, cy + 3, 21, 12, "REC", KO_CREAM);
+        fill_round_rect(fb, cx + 131, cy + 3, 21, 12, 3, COL_CORALLO);
+        draw_text_centered(fb, cx + 131, cy + 3, 21, 12, "REC", COL_CREMA);
     } else if (s->seq_playing) {
-        fill_round_rect(fb, cx + 131, cy + 3, 21, 12, 3, KO_TEAL);
-        draw_text_centered(fb, cx + 131, cy + 3, 21, 12, "PLY", KO_INK);
+        fill_round_rect(fb, cx + 131, cy + 3, 21, 12, 3, COL_OTTANIO);
+        draw_text_centered(fb, cx + 131, cy + 3, 21, 12, "PLY", COL_NERO);
     } else {
         snprintf(line, sizeof(line), "%3d", s->bank.bpm);
-        draw_text(fb, cx + 132, cy + 5, line, KO_TEAL_HI);
+        draw_text(fb, cx + 132, cy + 5, line, COL_ACQUAMARINA);
     }
 
     if (s->hold_active) {
-        fill_round_rect(fb, cx + 154, cy + 3, 23, 12, 3, KO_TEAL_HI);
-        draw_text_centered(fb, cx + 154, cy + 3, 23, 12, "HLD", KO_INK);
+        fill_round_rect(fb, cx + 154, cy + 3, 23, 12, 3, COL_ACQUAMARINA);
+        draw_text_centered(fb, cx + 154, cy + 3, 23, 12, "HLD", COL_NERO);
     } else {
         for (int v = 0; v < 4; v++) {
             bool on = (s->active_voices_mask & (1u << v)) != 0;
             int vx = cx + 155 + (v & 1) * 10;
             int vy = cy + 4 + (v >> 1) * 6;
-            fill_round_rect(fb, vx, vy, 8, 4, 1, on ? KO_CORAL : KO_GRID);
+            fill_round_rect(fb, vx, vy, 8, 4, 1, on ? COL_CORALLO : COL_ANTRACITE);
         }
     }
 
@@ -273,31 +273,31 @@ void render_top_lcd(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
     case MODE_HOME: {
         snprintf(line, sizeof(line), "%s %s:%d R:%d",
                  pg == 0 ? "SCOPE" : "FLT/M", flt_get_name(p->flt_type), p->flt_cutoff, p->flt_reso);
-        draw_text(fb, vx + 2, vy + 2, line, KO_TEAL_HI);
+        draw_text(fb, vx + 2, vy + 2, line, COL_ACQUAMARINA);
 
         int midy = vy + 48;
-        draw_line(fb, vx + 2, midy, vx + vw - 3, midy, KO_GRID);
+        draw_line(fb, vx + 2, midy, vx + vw - 3, midy, COL_ANTRACITE);
 
         /* Zero-crossing locked oscilloscope (60 FPS smooth) */
         uint8_t rd0 = s->scope_wr;
         int trig_off = 0;
-        for (int i = 1; i < SHRUB_SCOPE_LEN / 2; i++) {
-            int16_t s0 = s->scope_buf[(rd0 + i - 1) & (SHRUB_SCOPE_LEN - 1u)];
-            int16_t s1 = s->scope_buf[(rd0 + i) & (SHRUB_SCOPE_LEN - 1u)];
+        for (int i = 1; i < ECTO_SCOPE_LEN / 2; i++) {
+            int16_t s0 = s->scope_buf[(rd0 + i - 1) & (ECTO_SCOPE_LEN - 1u)];
+            int16_t s1 = s->scope_buf[(rd0 + i) & (ECTO_SCOPE_LEN - 1u)];
             if (s0 <= 0 && s1 > 0) { trig_off = i; break; }
         }
 
         int prev_x = vx + 2, prev_y = midy;
         const int span = 96;
         for (int i = 0; i < span; i++) {
-            int16_t smp = s->scope_buf[(rd0 + trig_off + i) & (SHRUB_SCOPE_LEN - 1u)];
+            int16_t smp = s->scope_buf[(rd0 + trig_off + i) & (ECTO_SCOPE_LEN - 1u)];
             int px = vx + 2 + (i * (vw - 5)) / (span - 1);
             int py = midy - (smp * 32) / 32768;
             if (py < vy + 12) py = vy + 12;
             if (py > vy + vh - 13) py = vy + vh - 13;
             if (i > 0) {
-                draw_line(fb, prev_x, prev_y + 1, px, py + 1, KO_TEAL_DK);
-                draw_line(fb, prev_x, prev_y, px, py, KO_TEAL_HI);
+                draw_line(fb, prev_x, prev_y + 1, px, py + 1, COL_PETROLIO);
+                draw_line(fb, prev_x, prev_y, px, py, COL_ACQUAMARINA);
             }
             prev_x = px;
             prev_y = py;
@@ -305,21 +305,21 @@ void render_top_lcd(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
 
         snprintf(line, sizeof(line), "WT:%-8s ARP:%s CHD:%s",
                  wt_get_name(p->osc1_wt), p->arp_on ? "ON" : "OF", chord_get_name(p->chord_mode));
-        draw_text(fb, vx + 2, vy + vh - 10, line, KO_AMBER);
+        draw_text(fb, vx + 2, vy + vh - 10, line, COL_AMBRA);
         break;
     }
 
     case MODE_EDIT: {
         const char *pg_lbl = (pg == 0) ? "OSC1 3D WT" : (pg == 1) ? "OSC2 3D WT" : "SUB + NOISE";
         snprintf(line, sizeof(line), "%s (%d/3)", pg_lbl, pg + 1);
-        draw_text(fb, vx + 2, vy + 2, line, KO_AMBER);
+        draw_text(fb, vx + 2, vy + 2, line, COL_AMBRA);
 
         uint8_t wt_id = (pg == 1) ? p->osc2_wt : p->osc1_wt;
         static const int layer_frames[3] = { 7, 4, 2 };
         for (int l = 0; l < 3; l++) {
             int ox = vx + 10 + (2 - l) * 6;
             int oy = vy + 51 - (2 - l) * 6;
-            uint16_t lc = (l == 0) ? KO_GRID : (l == 1) ? KO_TEAL_DK : KO_TEAL;
+            uint16_t lc = (l == 0) ? COL_ANTRACITE : (l == 1) ? COL_PETROLIO : COL_OTTANIO;
             int prev_x = ox, prev_y = oy;
             for (int i = 0; i <= 46; i++) {
                 uint8_t idx = (uint8_t)((i * 127) / 46);
@@ -341,15 +341,15 @@ void render_top_lcd(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
             int px = fx0 + (i * (vw - 24)) / 56;
             int py = fy0 - (smp * 22) / 32768;
             if (i > 0) {
-                draw_line(fb, prev_x, prev_y + 1, px, py + 1, KO_CORAL_DK);
-                draw_line(fb, prev_x, prev_y, px, py, KO_CORAL);
-                put_px(fb, px, py, KO_CREAM);
+                draw_line(fb, prev_x, prev_y + 1, px, py + 1, COL_CARMINIO);
+                draw_line(fb, prev_x, prev_y, px, py, COL_CORALLO);
+                put_px(fb, px, py, COL_CREMA);
             }
             prev_x = px; prev_y = py;
         }
 
         snprintf(line, sizeof(line), "%-9s WRP:%s", wt_get_name(wt_id), warp_get_name(p->osc1_warp));
-        draw_text(fb, vx + 2, vy + vh - 10, line, KO_CREAM);
+        draw_text(fb, vx + 2, vy + vh - 10, line, COL_CREMA);
         break;
     }
 
@@ -362,11 +362,11 @@ void render_top_lcd(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
 
         snprintf(line, sizeof(line), "%s (%s)", is_e2 ? "ENV2 MOD" : "ENV1 AMP",
                  is_e2 ? env2_dest_get_name(p->env2_dest) : "VCA");
-        draw_text(fb, vx + 2, vy + 2, line, KO_AMBER);
+        draw_text(fb, vx + 2, vy + 2, line, COL_AMBRA);
 
         int bx0 = vx + 10, by0 = vy + vh - 12;
         int gw = vw - 20, gh = 58;
-        draw_line(fb, bx0, by0, bx0 + gw, by0, KO_GRID);
+        draw_line(fb, bx0, by0, bx0 + gw, by0, COL_ANTRACITE);
 
         int ax = bx0 + 8 + (a * (gw / 4 - 4)) / 127;
         int dx = ax + 8 + (d * (gw / 4 - 4)) / 127;
@@ -375,24 +375,24 @@ void render_top_lcd(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
         int rx = sx + 8 + (r * (gw / 4 - 4)) / 127;
         if (rx > bx0 + gw) rx = bx0 + gw;
 
-        uint16_t ec = is_e2 ? KO_CORAL : KO_TEAL_HI;
+        uint16_t ec = is_e2 ? COL_CORALLO : COL_ACQUAMARINA;
         draw_line(fb, bx0, by0, ax, by0 - gh, ec);
         draw_line(fb, ax, by0 - gh, dx, sy, ec);
         draw_line(fb, dx, sy, sx, sy, ec);
         draw_line(fb, sx, sy, rx, by0, ec);
-        fill_round_rect(fb, ax - 2, by0 - gh - 2, 5, 5, 1, KO_CREAM);
-        fill_round_rect(fb, dx - 2, sy - 2, 5, 5, 1, KO_CREAM);
-        fill_round_rect(fb, sx - 2, sy - 2, 5, 5, 1, KO_CREAM);
+        fill_round_rect(fb, ax - 2, by0 - gh - 2, 5, 5, 1, COL_CREMA);
+        fill_round_rect(fb, dx - 2, sy - 2, 5, 5, 1, COL_CREMA);
+        fill_round_rect(fb, sx - 2, sy - 2, 5, 5, 1, COL_CREMA);
         break;
     }
 
     case MODE_LFO: {
         snprintf(line, sizeof(line), "LFO1: %s -> %s",
                  lfo_shape_get_name(p->lfo_shape), lfo_dest_get_name(p->lfo_dest));
-        draw_text(fb, vx + 2, vy + 2, line, KO_AMBER);
+        draw_text(fb, vx + 2, vy + 2, line, COL_AMBRA);
 
         int midy = vy + 48;
-        draw_line(fb, vx + 6, midy, vx + vw - 6, midy, KO_GRID);
+        draw_line(fb, vx + 6, midy, vx + vw - 6, midy, COL_ANTRACITE);
         int prev_x = vx + 6, prev_y = midy;
         for (int i = 0; i <= 46; i++) {
             int32_t v = 0;
@@ -406,19 +406,19 @@ void render_top_lcd(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
             }
             int px = vx + 6 + (i * (vw - 12)) / 46;
             int py = midy - (v * 25) / 32768;
-            if (i > 0) draw_line(fb, prev_x, prev_y, px, py, KO_TEAL_HI);
+            if (i > 0) draw_line(fb, prev_x, prev_y, px, py, COL_ACQUAMARINA);
             prev_x = px; prev_y = py;
         }
         int cur_x = vx + 6 + ((int)(s->lfo_phase >> 25) * (vw - 12)) / 127;
-        draw_line(fb, cur_x, vy + 15, cur_x, vy + vh - 14, KO_CORAL);
+        draw_line(fb, cur_x, vy + 15, cur_x, vy + vh - 14, COL_CORALLO);
         snprintf(line, sizeof(line), "RATE:%d  DEPTH:%d", p->lfo_rate, p->lfo_depth);
-        draw_text(fb, vx + 2, vy + vh - 10, line, KO_CREAM);
+        draw_text(fb, vx + 2, vy + vh - 10, line, COL_CREMA);
         break;
     }
 
     case MODE_FX: {
         snprintf(line, sizeof(line), "FX CHAIN (%d/2)", pg + 1);
-        draw_text(fb, vx + 2, vy + 2, line, KO_AMBER);
+        draw_text(fb, vx + 2, vy + 2, line, COL_AMBRA);
 
         const char *fxn[4] = {"DIST", "CRSH", "CHOR", "DLAY"};
         uint8_t fxv[4] = {p->fx_dist_drive, p->fx_dist_crush, p->fx_chorus_mix, p->fx_delay_mix};
@@ -426,38 +426,38 @@ void render_top_lcd(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
             int bx = vx + 4 + i * 42;
             int by = vy + 18;
             bool on = fxv[i] > 0;
-            fill_round_rect(fb, bx, by, 39, 58, 4, on ? KO_SLATE : KO_INK);
-            draw_round_rect(fb, bx, by, 39, 58, 4, on ? KO_TEAL : KO_GRID);
-            draw_text_centered(fb, bx, by + 3, 39, 10, fxn[i], KO_CREAM);
+            fill_round_rect(fb, bx, by, 39, 58, 4, on ? COL_ARDESIA : COL_NERO);
+            draw_round_rect(fb, bx, by, 39, 58, 4, on ? COL_OTTANIO : COL_ANTRACITE);
+            draw_text_centered(fb, bx, by + 3, 39, 10, fxn[i], COL_CREMA);
             int bh = (fxv[i] * 30) / 127;
-            if (bh > 0) fill_round_rect(fb, bx + 12, by + 48 - bh, 15, bh, 2, on ? KO_CORAL : KO_GRID);
+            if (bh > 0) fill_round_rect(fb, bx + 12, by + 48 - bh, 15, bh, 2, on ? COL_CORALLO : COL_ANTRACITE);
             snprintf(line, sizeof(line), "%d", fxv[i]);
-            draw_text_centered(fb, bx, by + 49, 39, 8, line, KO_TEAL_HI);
+            draw_text_centered(fb, bx, by + 49, 39, 8, line, COL_ACQUAMARINA);
         }
         break;
     }
 
     case MODE_SEL: {
         static const char *ROOTS[12] = {"C","C#","D","D#","E","F","F#","G","G#","A","A#","B"};
-        draw_text(fb, vx + 2, vy + 4, "SCALE & HARMONY", KO_AMBER);
+        draw_text(fb, vx + 2, vy + 4, "SCALE & HARMONY", COL_AMBRA);
         snprintf(line, sizeof(line), "SCALE:%-8s ROOT:%s", scale_get_name(p->scale_type), ROOTS[p->scale_root % 12]);
-        draw_text(fb, vx + 2, vy + 23, line, KO_TEAL_HI);
+        draw_text(fb, vx + 2, vy + 23, line, COL_ACQUAMARINA);
         snprintf(line, sizeof(line), "CHORD:%-8s MODE:%s", chord_get_name(p->chord_mode), p->poly_mode ? "MONO" : "POLY");
-        draw_text(fb, vx + 2, vy + 39, line, KO_CREAM);
-        draw_text(fb, vx + 2, vy + 60, "POLY + CHORD + HOLD FOR", KO_TEAL);
-        draw_text(fb, vx + 2, vy + 72, "1-STYLUS HARMONY!", KO_TEAL);
+        draw_text(fb, vx + 2, vy + 39, line, COL_CREMA);
+        draw_text(fb, vx + 2, vy + 60, "POLY + CHORD + HOLD FOR", COL_OTTANIO);
+        draw_text(fb, vx + 2, vy + 72, "1-STYLUS HARMONY!", COL_OTTANIO);
         break;
     }
 
     case MODE_ARP: {
         snprintf(line, sizeof(line), "MULTI-NOTE ARP (%d/2)", pg + 1);
-        draw_text(fb, vx + 2, vy + 2, line, KO_AMBER);
+        draw_text(fb, vx + 2, vy + 2, line, COL_AMBRA);
         snprintf(line, sizeof(line), "ARP:%s MODE:%-4s DIV:%s",
                  p->arp_on ? "ON " : "OFF", arp_mode_get_name(p->arp_mode), arp_div_get_name(p->arp_div));
-        draw_text(fb, vx + 2, vy + 15, line, p->arp_on ? KO_CORAL : KO_GRID);
+        draw_text(fb, vx + 2, vy + 15, line, p->arp_on ? COL_CORALLO : COL_ANTRACITE);
         snprintf(line, sizeof(line), "CHD:%-5s OCT:%d POOL:%d",
                  chord_get_name(p->chord_mode), p->arp_oct, s->arp_note_count);
-        draw_text(fb, vx + 2, vy + 27, line, KO_CREAM);
+        draw_text(fb, vx + 2, vy + 27, line, COL_CREMA);
 
         if (s->arp_note_count > 0) {
             char pool_str[32];
@@ -469,9 +469,9 @@ void render_top_lcd(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
                 pos += snprintf(pool_str + pos, sizeof(pool_str) - (size_t)pos, "%s%s", nb, (n + 1 < shown) ? " " : "");
                 if (pos >= (int)sizeof(pool_str) - 5) break;
             }
-            draw_text(fb, vx + 2, vy + 40, pool_str, KO_TEAL_HI);
+            draw_text(fb, vx + 2, vy + 40, pool_str, COL_ACQUAMARINA);
         } else {
-            draw_text(fb, vx + 2, vy + 40, "PRESS KEY OR HOLD TO LATCH", KO_TEAL);
+            draw_text(fb, vx + 2, vy + 40, "PRESS KEY OR HOLD TO LATCH", COL_OTTANIO);
         }
 
         int pill_cnt = s->arp_note_count > 0 ? (s->arp_note_count > 8 ? 8 : s->arp_note_count) : 6;
@@ -481,8 +481,8 @@ void render_top_lcd(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
             int step_h = (p->arp_mode == ARP_DOWN) ? (pill_cnt - 1 - i) : i;
             int by = vy + 78 - (step_h % 5) * 5;
             bool cur = (p->arp_on && s->arp_note_count > 0 && cur_idx == i);
-            fill_round_rect(fb, bx, by, 18, 10, 3, cur ? KO_CORAL : KO_SLATE);
-            draw_round_rect(fb, bx, by, 18, 10, 3, cur ? KO_CREAM : KO_TEAL_DK);
+            fill_round_rect(fb, bx, by, 18, 10, 3, cur ? COL_CORALLO : COL_ARDESIA);
+            draw_round_rect(fb, bx, by, 18, 10, 3, cur ? COL_CREMA : COL_PETROLIO);
         }
         break;
     }
@@ -490,12 +490,12 @@ void render_top_lcd(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
     case MODE_SEQ: {
         char nb[4];
         uint8_t slen = s->bank.seq_len;
-        if (slen < 1 || slen > SHRUB_SEQ_STEPS) slen = 16;
-        uint8_t es = s->seq_edit_step % SHRUB_SEQ_STEPS;
+        if (slen < 1 || slen > ECTO_SEQ_STEPS) slen = 16;
+        uint8_t es = s->seq_edit_step % ECTO_SEQ_STEPS;
         uint8_t page = ui->seq_deck_mode ? (uint8_t)(ui->seq_page & 3u)
                                          : (uint8_t)((es / SEQ_PADS_PER_PAGE) & 3u);
         snprintf(line, sizeof(line), "64-STEP P%d/4 B:%d L:%d", page + 1, s->bank.bpm, slen);
-        draw_text(fb, vx + 2, vy + 2, line, KO_AMBER);
+        draw_text(fb, vx + 2, vy + 2, line, COL_AMBRA);
 
         uint8_t play_st = (uint8_t)((s->seq_cur_step + slen - 1u) % slen);
         int base = (int)page * SEQ_PADS_PER_PAGE;
@@ -511,23 +511,23 @@ void render_top_lcd(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
             bool in_len  = (si < (int)slen);
             bool sustained = is_step_sustained(&s->bank, si);
 
-            uint16_t bg = !in_len ? KO_INK
-                        : is_play ? KO_CREAM
-                        : st->active ? KO_CORAL
-                        : sustained ? KO_TEAL_DK
-                        : KO_SLATE;
-            uint16_t br = is_edit ? KO_AMBER : st->active ? KO_INK : KO_GRID;
+            uint16_t bg = !in_len ? COL_NERO
+                        : is_play ? COL_CREMA
+                        : st->active ? COL_CORALLO
+                        : sustained ? COL_PETROLIO
+                        : COL_ARDESIA;
+            uint16_t br = is_edit ? COL_AMBRA : st->active ? COL_NERO : COL_ANTRACITE;
             fill_round_rect(fb, bx, by, 20, 28, 3, bg);
             draw_round_rect(fb, bx, by, 20, 28, 3, br);
             note_get_name(st->note, nb);
             draw_text_centered(fb, bx, by + 3, 20, 10,
                                st->active ? nb : (sustained && in_len) ? "===" : "---",
-                               is_play ? KO_INK : st->active ? KO_CREAM : sustained ? KO_TEAL_HI : KO_GRID);
+                               is_play ? COL_NERO : st->active ? COL_CREMA : sustained ? COL_ACQUAMARINA : COL_ANTRACITE);
             if ((st->active && st->len > 1) || (sustained && in_len)) {
-                fill_rect(fb, bx + 2, by + 24, 16, 2, KO_TEAL_HI);
+                fill_rect(fb, bx + 2, by + 24, 16, 2, COL_ACQUAMARINA);
             }
             if (st->accent && st->active && !is_play) {
-                fill_round_rect(fb, bx + 7, by + 18, 6, 4, 1, KO_AMBER);
+                fill_round_rect(fb, bx + 7, by + 18, 6, 4, 1, COL_AMBRA);
             }
         }
 
@@ -536,32 +536,32 @@ void render_top_lcd(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
         snprintf(line, sizeof(line), "S%02d:%s L%02d %s",
                  es + 1, nb, elen,
                  ui->seq_deck_mode ? "[A:ADD Y:DEL]" : s->seq_rec_arm ? "[REC KEY]" : "[SEQ64]");
-        draw_text(fb, vx + 2, vy + vh - 10, line, s->seq_rec_arm ? KO_CORAL : KO_CREAM);
+        draw_text(fb, vx + 2, vy + vh - 10, line, s->seq_rec_arm ? COL_CORALLO : COL_CREMA);
         break;
     }
 
     case MODE_GLO: {
-        draw_text(fb, vx + 2, vy + 4, "ECTO DS XL ENGINE", KO_AMBER);
-        draw_text(fb, vx + 2, vy + 20, "22050HZ 4-VOICE ITCM/DTCM", KO_TEAL_HI);
+        draw_text(fb, vx + 2, vy + 4, "ECTO DS XL ENGINE", COL_AMBRA);
+        draw_text(fb, vx + 2, vy + 20, "22050HZ 4-VOICE ITCM/DTCM", COL_ACQUAMARINA);
         snprintf(line, sizeof(line), "MODE:%s  BPM:%d", p->poly_mode ? "MONO" : "POLY", s->bank.bpm);
-        draw_text(fb, vx + 2, vy + 36, line, KO_CREAM);
+        draw_text(fb, vx + 2, vy + 36, line, COL_CREMA);
         snprintf(line, sizeof(line), "GLIDE:%d  DET2:%+d", p->glide, p->osc2_detune);
-        draw_text(fb, vx + 2, vy + 50, line, KO_CREAM);
-        draw_text(fb, vx + 2, vy + 68, "D-PAD:LEFT YXAB:RIGHT", KO_TEAL);
-        draw_text(fb, vx + 2, vy + 80, "L/R:TURN SEL+STR:EXIT", KO_TEAL);
+        draw_text(fb, vx + 2, vy + 50, line, COL_CREMA);
+        draw_text(fb, vx + 2, vy + 68, "D-PAD:LEFT YXAB:RIGHT", COL_OTTANIO);
+        draw_text(fb, vx + 2, vy + 80, "L/R:TURN SEL+STR:EXIT", COL_OTTANIO);
         break;
     }
 
     case MODE_SAVE: {
-        draw_text(fb, vx + 2, vy + 4, "PRESET BANK (96)", KO_AMBER);
+        draw_text(fb, vx + 2, vy + 4, "PRESET BANK (96)", COL_AMBRA);
         snprintf(line, sizeof(line), "SLOT: P%02d (%s)",
-                 (s->bank.current_preset % SHRUB_NUM_PRESETS) + 1, cat_get_name(s->bank.active_category));
-        draw_text(fb, vx + 2, vy + 22, line, KO_TEAL_HI);
+                 (s->bank.current_preset % ECTO_NUM_PRESETS) + 1, cat_get_name(s->bank.active_category));
+        draw_text(fb, vx + 2, vy + 22, line, COL_ACQUAMARINA);
         snprintf(line, sizeof(line), "NAME: %s", p->name);
-        draw_text(fb, vx + 2, vy + 36, line, KO_CREAM);
-        draw_text(fb, vx + 2, vy + 54, "SD:/ECTO_DS/BANK.BIN", KO_TEAL);
-        draw_text(fb, vx + 2, vy + 70, "[X]+R:SAVE SD [A]+R:COPY", KO_CREAM);
-        draw_text(fb, vx + 2, vy + 82, "[B]+R:FACTORY RESET", KO_CORAL);
+        draw_text(fb, vx + 2, vy + 36, line, COL_CREMA);
+        draw_text(fb, vx + 2, vy + 54, "SD:/ECTO_DS/BANK.BIN", COL_OTTANIO);
+        draw_text(fb, vx + 2, vy + 70, "[X]+R:SAVE SD [A]+R:COPY", COL_CREMA);
+        draw_text(fb, vx + 2, vy + 82, "[B]+R:FACTORY RESET", COL_CORALLO);
         break;
     }
 
@@ -570,9 +570,9 @@ void render_top_lcd(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
     }
 
     if (ui->save_toast_frames > 0) {
-        fill_round_rect(fb, vx + 12, vy + 35, vw - 24, 22, 4, KO_CORAL);
-        draw_round_rect(fb, vx + 12, vy + 35, vw - 24, 22, 4, KO_CREAM);
-        draw_text_centered(fb, vx + 12, vy + 35, vw - 24, 22, ui->status_msg, KO_CREAM);
+        fill_round_rect(fb, vx + 12, vy + 35, vw - 24, 22, 4, COL_CORALLO);
+        draw_round_rect(fb, vx + 12, vy + 35, vw - 24, 22, 4, COL_CREMA);
+        draw_text_centered(fb, vx + 12, vy + 35, vw - 24, 22, ui->status_msg, COL_CREMA);
     }
 }
 
@@ -604,9 +604,9 @@ void render_studio_splash(uint16_t *fb_top, uint16_t *fb_bot, uint8_t fade_0_31,
         }
     }
 
-    uint16_t tl = scale_bgr555(KO_TEAL, fade_0_31);
-    uint16_t cr = scale_bgr555(KO_CORAL, fade_0_31);
-    uint16_t crm = scale_bgr555(KO_CREAM, fade_0_31);
+    uint16_t tl = scale_bgr555(COL_OTTANIO, fade_0_31);
+    uint16_t cr = scale_bgr555(COL_CORALLO, fade_0_31);
+    uint16_t crm = scale_bgr555(COL_CREMA, fade_0_31);
 
     fill_round_rect(fb_top, 58, 145, 140, 2, 1, tl);
     draw_text_centered(fb_top, 0, 152, SCREEN_W, 12, "LEVEL BEAT PRESENTS", crm);
@@ -631,7 +631,7 @@ void render_studio_splash(uint16_t *fb_top, uint16_t *fb_bot, uint8_t fade_0_31,
 
 void render_top_chrome(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
     /* Retro Synth Mustard Yellow Chassis */
-    fill_rect(fb, 0, 0, SCREEN_W, SCREEN_H, KO_YELLOW);
+    fill_rect(fb, 0, 0, SCREEN_W, SCREEN_H, COL_GIALLO);
 
     uint8_t act_cat = s->bank.active_category % CAT_COUNT;
 
@@ -639,8 +639,8 @@ void render_top_chrome(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
     for (int c = 0; c < CAT_COUNT; c++) {
         int cx = 4 + c * 42;
         bool sel = (c == act_cat);
-        draw_ko_round_button(fb, cx, 4, 38, 17, 3, cat_get_name((uint8_t)c),
-                             false, sel, false, sel, sel ? KO_CREAM : 0);
+        draw_ocra_round_button(fb, cx, 4, 38, 17, 3, cat_get_name((uint8_t)c),
+                             false, sel, false, sel, sel ? COL_CREMA : 0);
     }
 
     /* 2. Wider Left 4-Knob Column (x = 4..61, w = 58, rounded r = 4) */
@@ -649,21 +649,21 @@ void render_top_chrome(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
         ui_get_left_knob_info(ui, s, i, &info);
         int ky = 24 + i * 30;
         bool act = (ui->active_knob == (KnobId)(KNOB_L_UP + i));
-        fill_round_rect(fb, 5, ky + 2, 57, 27, 4, KO_YELLOW_DK);
-        fill_round_rect(fb, 4, ky, 58, 28, 4, KO_SLATE);
-        draw_round_rect(fb, 4, ky, 58, 28, 4, act ? KO_CORAL : KO_INK);
-        if (act) draw_round_rect(fb, 5, ky + 1, 56, 26, 3, KO_CORAL);
+        fill_round_rect(fb, 5, ky + 2, 57, 27, 4, COL_OCRA);
+        fill_round_rect(fb, 4, ky, 58, 28, 4, COL_ARDESIA);
+        draw_round_rect(fb, 4, ky, 58, 28, 4, act ? COL_CORALLO : COL_NERO);
+        if (act) draw_round_rect(fb, 5, ky + 1, 56, 26, 3, COL_CORALLO);
 
-        draw_text(fb, 8, ky + 3, info.label, act ? KO_CORAL_HI : KO_TEAL_HI);
-        draw_text(fb, 8, ky + 12, info.val_str, act ? KO_AMBER : KO_CREAM);
+        draw_text(fb, 8, ky + 3, info.label, act ? COL_SALMONE : COL_ACQUAMARINA);
+        draw_text(fb, 8, ky + 12, info.val_str, act ? COL_AMBRA : COL_CREMA);
         int bw = (info.norm_0_127 * 48) / 127;
-        fill_round_rect(fb, 9, ky + 22, 48, 3, 1, KO_INK);
-        if (bw > 0) fill_round_rect(fb, 9, ky + 22, bw, 3, 1, act ? KO_CORAL : KO_TEAL);
+        fill_round_rect(fb, 9, ky + 22, 48, 3, 1, COL_NERO);
+        if (bw > 0) fill_round_rect(fb, 9, ky + 22, bw, 3, 1, act ? COL_CORALLO : COL_OTTANIO);
     }
 
     /* 3. Rounded Teal LCD Bezel (x = 65..251, y = 24..143) */
-    fill_round_rect(fb, 65, 24, 187, 120, 5, KO_TEAL);
-    draw_round_rect(fb, 65, 24, 187, 120, 5, KO_INK);
+    fill_round_rect(fb, 65, 24, 187, 120, 5, COL_OTTANIO);
+    draw_round_rect(fb, 65, 24, 187, 120, 5, COL_NERO);
 
     /* 4. Bottom 4-Knob Bar (Y, X, A, B) - rounded Retro cards */
     static const char *FACE_BADGE[4] = { "Y", "X", "A", "B" };
@@ -675,20 +675,20 @@ void render_top_chrome(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
         int ky = 147;
         int kh = 41;
         bool act = (ui->active_knob == (KnobId)(KNOB_R_Y + i));
-        fill_round_rect(fb, kx + 1, ky + 2, kw - 1, kh - 1, 4, KO_YELLOW_DK);
-        fill_round_rect(fb, kx, ky, kw, kh - 1, 4, KO_SLATE);
-        draw_round_rect(fb, kx, ky, kw, kh - 1, 4, act ? KO_CORAL : KO_INK);
-        if (act) draw_round_rect(fb, kx + 1, ky + 1, kw - 2, kh - 3, 3, KO_CORAL);
+        fill_round_rect(fb, kx + 1, ky + 2, kw - 1, kh - 1, 4, COL_OCRA);
+        fill_round_rect(fb, kx, ky, kw, kh - 1, 4, COL_ARDESIA);
+        draw_round_rect(fb, kx, ky, kw, kh - 1, 4, act ? COL_CORALLO : COL_NERO);
+        if (act) draw_round_rect(fb, kx + 1, ky + 1, kw - 2, kh - 3, 3, COL_CORALLO);
 
-        fill_round_rect(fb, kx + 4, ky + 3, 10, 10, 2, act ? KO_CORAL : KO_TEAL);
-        draw_text(fb, kx + 6, ky + 5, FACE_BADGE[i], act ? KO_CREAM : KO_INK);
+        fill_round_rect(fb, kx + 4, ky + 3, 10, 10, 2, act ? COL_CORALLO : COL_OTTANIO);
+        draw_text(fb, kx + 6, ky + 5, FACE_BADGE[i], act ? COL_CREMA : COL_NERO);
 
-        draw_text(fb, kx + 16, ky + 5, info.label, act ? KO_CREAM : KO_TEAL_HI);
-        draw_text(fb, kx + 4, ky + 18, info.val_str, act ? KO_AMBER : KO_CREAM);
+        draw_text(fb, kx + 16, ky + 5, info.label, act ? COL_CREMA : COL_ACQUAMARINA);
+        draw_text(fb, kx + 4, ky + 18, info.val_str, act ? COL_AMBRA : COL_CREMA);
 
         int bw = (info.norm_0_127 * (kw - 10)) / 127;
-        fill_round_rect(fb, kx + 5, ky + 32, kw - 10, 4, 1, KO_INK);
-        if (bw > 0) fill_round_rect(fb, kx + 5, ky + 32, bw, 4, 1, act ? KO_CORAL : KO_TEAL);
+        fill_round_rect(fb, kx + 5, ky + 32, kw - 10, 4, 1, COL_NERO);
+        if (bw > 0) fill_round_rect(fb, kx + 5, ky + 32, bw, 4, 1, act ? COL_CORALLO : COL_OTTANIO);
     }
 }
 
@@ -697,49 +697,49 @@ void render_top_screen(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
     render_top_lcd(fb, ui, s);
 }
 
-static void render_push_deck(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
+static void render_turchese_deck(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
     static const char *ROOTS[12] = {"C","C#","D","D#","E","F","F#","G","G#","A","A#","B"};
     const SynthPatch *p = &s->bank.live_patch;
 
     /* Retro Synth Mustard Yellow Chassis */
-    fill_rect(fb, 0, 0, SCREEN_W, SCREEN_H, KO_YELLOW);
-    fill_rect(fb, 4, 20, SCREEN_W - 8, 1, KO_YELLOW_DK);
+    fill_rect(fb, 0, 0, SCREEN_W, SCREEN_H, COL_GIALLO);
+    fill_rect(fb, 4, 20, SCREEN_W - 8, 1, COL_OCRA);
 
     /* 1. Compact Control Ribbon (OCT- / OCT+ / HOLD / SCALE / KEYS) */
-    for (int i = 0; i < PUSH_BTN_COUNT; i++) {
-        const UiRectBtn *b = ui_get_push_bar_rect(i);
+    for (int i = 0; i < TURCHESE_BTN_COUNT; i++) {
+        const UiRectBtn *b = ui_get_turchese_bar_rect(i);
         bool pressed = (ui->active_btn == i);
-        if (i == PUSH_BTN_OCT_MINUS) {
+        if (i == TURCHESE_BTN_OCT_MINUS) {
             bool on = (ui->octave < 0);
-            draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 3, b->label, pressed, on, false, on, 0);
-        } else if (i == PUSH_BTN_OCT_PLUS) {
+            draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 3, b->label, pressed, on, false, on, 0);
+        } else if (i == TURCHESE_BTN_OCT_PLUS) {
             bool on = (ui->octave > 0);
-            draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 3, b->label, pressed, on, false, on, 0);
-        } else if (i == PUSH_BTN_HOLD) {
-            draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 3, s->hold_active ? "HLD*" : "HOLD",
+            draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 3, b->label, pressed, on, false, on, 0);
+        } else if (i == TURCHESE_BTN_HOLD) {
+            draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 3, s->hold_active ? "HLD*" : "HOLD",
                                  pressed, s->hold_active, !s->hold_active, s->hold_active,
-                                 s->hold_active ? KO_CREAM : 0);
-        } else if (i == PUSH_BTN_SCALE) {
+                                 s->hold_active ? COL_CREMA : 0);
+        } else if (i == TURCHESE_BTN_SCALE) {
             char sbuf[16];
             snprintf(sbuf, sizeof(sbuf), "%s %-7s", ROOTS[p->scale_root % 12], scale_get_name(p->scale_type));
-            draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 3, sbuf, pressed, false, true, false, KO_TEAL);
+            draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 3, sbuf, pressed, false, true, false, COL_OTTANIO);
         } else {
-            draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 3, b->label, pressed, false, false, false, 0);
+            draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 3, b->label, pressed, false, false, false, 0);
         }
     }
 
     /* 2. 8x6 Rounded Isomorphic Pads (48 Notes!) */
     bool check_arp_hl = ((s->seq_playing || p->arp_on) && s->seq_gate_open);
     int active_midi = -1;
-    if (ui->active_key >= 0 && ui->active_key < PUSH_NUM_PADS) {
-        PushPadGeom ag;
-        ui_get_push_pad_geom(ui, s, ui->active_key, &ag);
+    if (ui->active_key >= 0 && ui->active_key < TURCHESE_NUM_PADS) {
+        TurchesePadGeom ag;
+        ui_get_turchese_pad_geom(ui, s, ui->active_key, &ag);
         active_midi = (int)ag.midi_note;
     }
 
-    for (int i = 0; i < PUSH_NUM_PADS; i++) {
-        PushPadGeom g;
-        ui_get_push_pad_geom(ui, s, i, &g);
+    for (int i = 0; i < TURCHESE_NUM_PADS; i++) {
+        TurchesePadGeom g;
+        ui_get_turchese_pad_geom(ui, s, i, &g);
 
         bool pressed = (ui->active_key == i) || (active_midi >= 0 && (int)g.midi_note == active_midi);
         bool seq_on  = (check_arp_hl && g.midi_note == s->last_seq_note);
@@ -752,28 +752,28 @@ static void render_push_deck(uint16_t *fb, const UiState *ui, const SynthEngine 
 
         uint16_t face, hi, skirt, fg, border;
         if (pressed) {
-            face = KO_CORAL; hi = KO_CORAL_HI; skirt = KO_CORAL_DK; fg = KO_CREAM; border = KO_CREAM;
+            face = COL_CORALLO; hi = COL_SALMONE; skirt = COL_CARMINIO; fg = COL_CREMA; border = COL_CREMA;
         } else if (seq_on) {
-            face = KO_TEAL_HI; hi = KO_CREAM; skirt = KO_TEAL; fg = KO_INK; border = KO_CREAM;
+            face = COL_ACQUAMARINA; hi = COL_CREMA; skirt = COL_OTTANIO; fg = COL_NERO; border = COL_CREMA;
         } else if (latched) {
-            face = KO_AMBER; hi = KO_CREAM; skirt = KO_YELLOW_DK; fg = KO_INK; border = KO_INK;
+            face = COL_AMBRA; hi = COL_CREMA; skirt = COL_OCRA; fg = COL_NERO; border = COL_NERO;
         } else if (g.is_root) {
-            face = KO_TEAL; hi = KO_TEAL_HI; skirt = KO_TEAL_DK; fg = KO_CREAM; border = KO_INK;
+            face = COL_OTTANIO; hi = COL_ACQUAMARINA; skirt = COL_PETROLIO; fg = COL_CREMA; border = COL_NERO;
         } else if (g.is_in_scale) {
-            face = KO_CREAM; hi = KO_CREAM; skirt = KO_CREAM_SHD; fg = KO_INK; border = KO_INK;
+            face = COL_CREMA; hi = COL_CREMA; skirt = COL_PERLA; fg = COL_NERO; border = COL_NERO;
         } else {
-            face = KO_SLATE; hi = KO_SLATE_HI; skirt = KO_INK; fg = KO_TEAL_HI; border = KO_INK;
+            face = COL_ARDESIA; hi = COL_PIOMBO; skirt = COL_NERO; fg = COL_ACQUAMARINA; border = COL_NERO;
         }
 
         int dy = (ui->active_key == i) ? 1 : 0;
-        fill_round_rect(fb, g.x + 1, g.y + 1, g.w, g.h, 3, KO_YELLOW_DK);
+        fill_round_rect(fb, g.x + 1, g.y + 1, g.w, g.h, 3, COL_OCRA);
         fill_round_rect(fb, g.x, g.y + dy, g.w, g.h - 1, 3, face);
         fill_rect(fb, g.x + 3, g.y + 1 + dy, g.w - 6, 1, hi);
         fill_rect(fb, g.x + 3, g.y + g.h - 3 + dy, g.w - 6, 2, skirt);
         draw_round_rect(fb, g.x, g.y + dy, g.w, g.h - 1, 3, border);
 
         if (g.is_root && !latched && !seq_on) {
-            fill_rect(fb, g.x + g.w - 5, g.y + 3 + dy, 2, 2, KO_AMBER);
+            fill_rect(fb, g.x + g.w - 5, g.y + 3 + dy, 2, 2, COL_AMBRA);
         }
 
         char nb[4];
@@ -784,16 +784,16 @@ static void render_push_deck(uint16_t *fb, const UiState *ui, const SynthEngine 
 
 static void render_seq_deck(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
     uint8_t slen = s->bank.seq_len;
-    if (slen < 1 || slen > SHRUB_SEQ_STEPS) slen = 16;
-    uint8_t es = s->seq_edit_step % SHRUB_SEQ_STEPS;
+    if (slen < 1 || slen > ECTO_SEQ_STEPS) slen = 16;
+    uint8_t es = s->seq_edit_step % ECTO_SEQ_STEPS;
     uint8_t page = ui->seq_page & 3u;
     uint8_t play_st = (uint8_t)((s->seq_cur_step + slen - 1u) % slen);
     const SeqStep *est = &s->bank.seq[es];
-    uint8_t elen = est->len < 1u ? 1u : (est->len > SHRUB_SEQ_STEPS ? SHRUB_SEQ_STEPS : est->len);
+    uint8_t elen = est->len < 1u ? 1u : (est->len > ECTO_SEQ_STEPS ? ECTO_SEQ_STEPS : est->len);
 
     /* Retro Synth Mustard Yellow Chassis */
-    fill_rect(fb, 0, 0, SCREEN_W, SCREEN_H, KO_YELLOW);
-    fill_rect(fb, 4, 22, SCREEN_W - 8, 1, KO_YELLOW_DK);
+    fill_rect(fb, 0, 0, SCREEN_W, SCREEN_H, COL_GIALLO);
+    fill_rect(fb, 4, 22, SCREEN_W - 8, 1, COL_OCRA);
 
     /* 1. Top Control Bar (PLAY / REC / LEN / DUR / CHD / KEYS) */
     for (int i = 0; i < SEQ_BTN_COUNT; i++) {
@@ -801,26 +801,26 @@ static void render_seq_deck(uint16_t *fb, const UiState *ui, const SynthEngine *
         bool pressed = (ui->active_btn == i);
         char lbl[12];
         if (i == SEQ_BTN_PLAY) {
-            draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 3, s->seq_playing ? "STOP" : "PLAY",
+            draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 3, s->seq_playing ? "STOP" : "PLAY",
                                  pressed, s->seq_playing, false, s->seq_playing,
-                                 s->seq_playing ? KO_CREAM : 0);
+                                 s->seq_playing ? COL_CREMA : 0);
         } else if (i == SEQ_BTN_REC) {
-            draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 3, "REC",
+            draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 3, "REC",
                                  pressed, s->seq_rec_arm, true, s->seq_rec_arm,
-                                 s->seq_rec_arm ? KO_AMBER : KO_CORAL);
+                                 s->seq_rec_arm ? COL_AMBRA : COL_CORALLO);
         } else if (i == SEQ_BTN_LEN) {
             snprintf(lbl, sizeof(lbl), "L:%d", slen);
-            draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 3, lbl, pressed, false, true, false, KO_TEAL_HI);
+            draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 3, lbl, pressed, false, true, false, COL_ACQUAMARINA);
         } else if (i == SEQ_BTN_DUR) {
             snprintf(lbl, sizeof(lbl), "D:%dS", elen);
-            draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 3, lbl, pressed, false, true, false,
-                                 elen > 1 ? KO_AMBER : KO_TEAL_HI);
+            draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 3, lbl, pressed, false, true, false,
+                                 elen > 1 ? COL_AMBRA : COL_ACQUAMARINA);
         } else if (i == SEQ_BTN_CHORD) {
-            draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 3, "CHD",
+            draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 3, "CHD",
                                  pressed, est->chord != 0, est->chord == 0, est->chord != 0,
-                                 est->chord ? KO_AMBER : 0);
+                                 est->chord ? COL_AMBRA : 0);
         } else {
-            draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 3, b->label, pressed, false, false, false, 0);
+            draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 3, b->label, pressed, false, false, false, 0);
         }
     }
 
@@ -829,8 +829,8 @@ static void render_seq_deck(uint16_t *fb, const UiState *ui, const SynthEngine *
         const UiRectBtn *b = ui_get_seq_page_rect(p);
         bool sel = ((int)page == p);
         bool has_play = s->seq_playing && ((int)(play_st / SEQ_PADS_PER_PAGE) == p);
-        uint16_t pip = has_play ? (sel ? KO_CREAM : KO_TEAL_HI) : 0;
-        draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 3, b->label, false, sel, !sel, sel, pip);
+        uint16_t pip = has_play ? (sel ? COL_CREMA : COL_ACQUAMARINA) : 0;
+        draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 3, b->label, false, sel, !sel, sel, pip);
     }
 
     /* 3. 4x4 Rounded Drum-Machine Step Pads */
@@ -848,38 +848,38 @@ static void render_seq_deck(uint16_t *fb, const UiState *ui, const SynthEngine *
 
         uint16_t face, hi, skirt, fg, border;
         if (!in_len) {
-            face = KO_INK; hi = KO_INK; skirt = KO_INK; fg = KO_GRID; border = KO_SLATE;
+            face = COL_NERO; hi = COL_NERO; skirt = COL_NERO; fg = COL_ANTRACITE; border = COL_ARDESIA;
         } else if (is_play) {
-            face = KO_CREAM; hi = KO_CREAM; skirt = KO_CREAM_SHD; fg = KO_INK; border = KO_CORAL;
+            face = COL_CREMA; hi = COL_CREMA; skirt = COL_PERLA; fg = COL_NERO; border = COL_CORALLO;
         } else if (st->active) {
-            face = KO_CORAL; hi = KO_CORAL_HI; skirt = KO_CORAL_DK; fg = KO_CREAM; border = KO_INK;
+            face = COL_CORALLO; hi = COL_SALMONE; skirt = COL_CARMINIO; fg = COL_CREMA; border = COL_NERO;
         } else if (sustained) {
-            face = KO_TEAL_DK; hi = KO_TEAL; skirt = KO_INK; fg = KO_TEAL_HI; border = KO_INK;
+            face = COL_PETROLIO; hi = COL_OTTANIO; skirt = COL_NERO; fg = COL_ACQUAMARINA; border = COL_NERO;
         } else {
-            face = KO_SLATE; hi = KO_SLATE_HI; skirt = KO_INK; fg = KO_TEAL_HI; border = KO_INK;
+            face = COL_ARDESIA; hi = COL_PIOMBO; skirt = COL_NERO; fg = COL_ACQUAMARINA; border = COL_NERO;
         }
 
-        fill_round_rect(fb, px + 1, py + 1, pw, ph, 3, KO_YELLOW_DK);
+        fill_round_rect(fb, px + 1, py + 1, pw, ph, 3, COL_OCRA);
         fill_round_rect(fb, px, py, pw, ph - 1, 3, face);
         fill_rect(fb, px + 3, py + 1, pw - 6, 1, hi);
         fill_rect(fb, px + 3, py + ph - 3, pw - 6, 2, skirt);
         draw_round_rect(fb, px, py, pw, ph - 1, 3, border);
         if (is_edit) {
-            draw_round_rect(fb, px, py, pw, ph - 1, 3, KO_AMBER);
-            draw_round_rect(fb, px + 1, py + 1, pw - 2, ph - 3, 2, KO_AMBER);
+            draw_round_rect(fb, px, py, pw, ph - 1, 3, COL_AMBRA);
+            draw_round_rect(fb, px + 1, py + 1, pw - 2, ph - 3, 2, COL_AMBRA);
         }
 
         char snum[8], nb[4];
         snprintf(snum, sizeof(snum), "%02d", step_idx + 1);
-        draw_text(fb, px + 4, py + 3, snum, is_play ? KO_INK : KO_AMBER);
+        draw_text(fb, px + 4, py + 3, snum, is_play ? COL_NERO : COL_AMBRA);
 
         if (st->active && sl > 1) {
             char lbuf[6];
             snprintf(lbuf, sizeof(lbuf), "x%d", sl);
-            draw_text(fb, px + pw - (sl >= 10 ? 21 : 15), py + 3, lbuf, is_play ? KO_INK : KO_CREAM);
+            draw_text(fb, px + pw - (sl >= 10 ? 21 : 15), py + 3, lbuf, is_play ? COL_NERO : COL_CREMA);
         }
         if (st->accent && st->active && !is_play) {
-            fill_round_rect(fb, px + pw - 7, py + 11, 4, 4, 1, KO_AMBER);
+            fill_round_rect(fb, px + pw - 7, py + 11, 4, 4, 1, COL_AMBRA);
         }
 
         note_get_name(st->note, nb);
@@ -887,20 +887,20 @@ static void render_seq_deck(uint16_t *fb, const UiState *ui, const SynthEngine *
                            st->active ? nb : (sustained && in_len) ? "===" : "---", fg);
 
         if ((st->active && sl > 1) || (sustained && in_len)) {
-            fill_rect(fb, px + 4, py + ph - 5, pw - 8, 2, is_play ? KO_TEAL : KO_TEAL_HI);
+            fill_rect(fb, px + 4, py + ph - 5, pw - 8, 2, is_play ? COL_OTTANIO : COL_ACQUAMARINA);
         }
     }
 
     /* 4. Bottom Status + Legend Bar (y = 168..188) */
-    fill_round_rect(fb, 4, 168, 248, 21, 3, KO_INK);
-    draw_round_rect(fb, 4, 168, 248, 21, 3, KO_TEAL_DK);
+    fill_round_rect(fb, 4, 168, 248, 21, 3, COL_NERO);
+    draw_round_rect(fb, 4, 168, 248, 21, 3, COL_PETROLIO);
     char enb[4], status1[42];
     note_get_name(est->note, enb);
     snprintf(status1, sizeof(status1), "S%02d:%-3s LEN:%02d %s %s  BPM:%d",
              es + 1, est->active ? enb : "---", elen,
              est->accent ? "ACC" : "---", est->chord ? "CHD" : "1NT", s->bank.bpm);
-    draw_text(fb, 9, 170, status1, KO_AMBER);
-    draw_text(fb, 9, 179, "A:ADD Y:DEL X:LEN B:ACC LR:NT", KO_TEAL_HI);
+    draw_text(fb, 9, 170, status1, COL_AMBRA);
+    draw_text(fb, 9, 179, "A:ADD Y:DEL X:LEN B:ACC LR:NT", COL_ACQUAMARINA);
 }
 
 void render_bottom_screen(uint16_t *fb, const UiState *ui, const SynthEngine *s) {
@@ -908,15 +908,15 @@ void render_bottom_screen(uint16_t *fb, const UiState *ui, const SynthEngine *s)
         render_seq_deck(fb, ui, s);
         return;
     }
-    if (ui->push_grid_mode) {
-        render_push_deck(fb, ui, s);
+    if (ui->turchese_grid_mode) {
+        render_turchese_deck(fb, ui, s);
         return;
     }
 
     /* Retro Synth Mustard Yellow Deck */
-    fill_rect(fb, 0, 0, SCREEN_W, SCREEN_H, KO_YELLOW);
-    fill_rect(fb, 4, 64, SCREEN_W - 8, 2, KO_YELLOW_DK);
-    fill_rect(fb, 0, 94, SCREEN_W, 2, KO_INK);
+    fill_rect(fb, 0, 0, SCREEN_W, SCREEN_H, COL_GIALLO);
+    fill_rect(fb, 4, 64, SCREEN_W - 8, 2, COL_OCRA);
+    fill_rect(fb, 0, 94, SCREEN_W, 2, COL_NERO);
 
     /* 1. 12 Function Buttons + OCT- / HOLD / SEQ64 / OCT+ with rounded corners (r = 4) */
     for (int i = 0; i < UI_BTN_COUNT; i++) {
@@ -939,43 +939,43 @@ void render_bottom_screen(uint16_t *fb, const UiState *ui, const SynthEngine *s)
         uint16_t pip  = 0;
 
         if (i == BTN_PLAY && s->seq_playing) {
-            is_coral = true; is_dark = false; pip = KO_CREAM;
+            is_coral = true; is_dark = false; pip = COL_CREMA;
         } else if (i == BTN_REC && s->seq_rec_arm) {
-            is_coral = true; is_dark = false; pip = KO_AMBER;
+            is_coral = true; is_dark = false; pip = COL_AMBRA;
         } else if (i == BTN_HOLD && s->hold_active) {
-            is_coral = true; is_dark = false; pip = KO_CREAM;
+            is_coral = true; is_dark = false; pip = COL_CREMA;
         } else if (i == BTN_ARP && s->bank.live_patch.arp_on) {
-            pip = is_active_mode ? KO_CREAM : KO_AMBER;
+            pip = is_active_mode ? COL_CREMA : COL_AMBRA;
         } else if (is_active_mode) {
-            pip = KO_CREAM;
+            pip = COL_CREMA;
         } else if (i == BTN_REC) {
-            pip = KO_CORAL;
+            pip = COL_CORALLO;
         }
 
         if (i == BTN_HOLD) {
-            draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 4, s->hold_active ? "HLD*" : "HOLD",
+            draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 4, s->hold_active ? "HLD*" : "HOLD",
                                  pressed, is_coral, true, s->hold_active, pip);
         } else if (i == BTN_SEQ_DECK) {
-            draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 4, b->label, pressed,
+            draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 4, b->label, pressed,
                                  s->seq_playing, true, s->seq_playing,
-                                 s->seq_playing ? KO_AMBER : KO_TEAL_HI);
+                                 s->seq_playing ? COL_AMBRA : COL_ACQUAMARINA);
         } else if (i == BTN_OCT_MINUS || i == BTN_OCT_PLUS) {
             bool oct_on = (i == BTN_OCT_MINUS && ui->octave < 0) || (i == BTN_OCT_PLUS && ui->octave > 0);
-            draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 4, b->label, pressed, oct_on, false, oct_on, 0);
+            draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 4, b->label, pressed, oct_on, false, oct_on, 0);
             int dy = pressed ? 1 : 0;
             if (i == BTN_OCT_MINUS) {
                 for (int o = 0; o < 3; o++) {
                     bool dot = (ui->octave <= -(3 - o));
-                    fill_round_rect(fb, b->x + 15 + o * 10, b->y + 19 + dy, 6, 3, 1, dot ? KO_CREAM : KO_INK);
+                    fill_round_rect(fb, b->x + 15 + o * 10, b->y + 19 + dy, 6, 3, 1, dot ? COL_CREMA : COL_NERO);
                 }
             } else {
                 for (int o = 0; o < 3; o++) {
                     bool dot = (ui->octave >= (o + 1));
-                    fill_round_rect(fb, b->x + 15 + o * 10, b->y + 19 + dy, 6, 3, 1, dot ? KO_CREAM : KO_INK);
+                    fill_round_rect(fb, b->x + 15 + o * 10, b->y + 19 + dy, 6, 3, 1, dot ? COL_CREMA : COL_NERO);
                 }
             }
         } else {
-            draw_ko_round_button(fb, b->x, b->y, b->w, b->h, 4, b->label, pressed, is_coral, is_dark, is_active_mode, pip);
+            draw_ocra_round_button(fb, b->x, b->y, b->w, b->h, 4, b->label, pressed, is_coral, is_dark, is_active_mode, pip);
         }
     }
 
@@ -1001,20 +1001,20 @@ void render_bottom_screen(uint16_t *fb, const UiState *ui, const SynthEngine *s)
                 if ((int)s->arp_latch_notes[l] == km) { latched = true; break; }
             }
         }
-        uint16_t fill = active ? KO_CORAL : seq_on ? KO_TEAL_HI : latched ? KO_AMBER : KO_CREAM;
+        uint16_t fill = active ? COL_CORALLO : seq_on ? COL_ACQUAMARINA : latched ? COL_AMBRA : COL_CREMA;
         fill_rect(fb, g.x, g.y, g.w, g.h - 2, fill);
-        fill_rect(fb, g.x + 1, g.y + g.h - 2, g.w - 2, 2, active ? KO_CORAL_DK : seq_on ? KO_TEAL : KO_CREAM_SHD);
-        fill_rect(fb, g.x, g.y + g.h - 5, g.w, 3, active ? KO_CORAL_DK : seq_on ? KO_TEAL : KO_CREAM_SHD);
-        draw_line(fb, g.x + g.w - 1, g.y, g.x + g.w - 1, g.y + g.h - 2, KO_INK);
-        draw_line(fb, g.x, g.y, g.x + g.w - 1, g.y, KO_INK);
+        fill_rect(fb, g.x + 1, g.y + g.h - 2, g.w - 2, 2, active ? COL_CARMINIO : seq_on ? COL_OTTANIO : COL_PERLA);
+        fill_rect(fb, g.x, g.y + g.h - 5, g.w, 3, active ? COL_CARMINIO : seq_on ? COL_OTTANIO : COL_PERLA);
+        draw_line(fb, g.x + g.w - 1, g.y, g.x + g.w - 1, g.y + g.h - 2, COL_NERO);
+        draw_line(fb, g.x, g.y, g.x + g.w - 1, g.y, COL_NERO);
         /* Soft rounded bottom corners on key */
-        put_px(fb, g.x, g.y + g.h - 1, KO_INK);
-        put_px(fb, g.x + g.w - 1, g.y + g.h - 1, KO_INK);
+        put_px(fb, g.x, g.y + g.h - 1, COL_NERO);
+        put_px(fb, g.x + g.w - 1, g.y + g.h - 1, COL_NERO);
 
         if (k == 0 || k == 12 || k == 24) {
             char clbl[8];
             snprintf(clbl, sizeof(clbl), "C%d", (base_midi + k) / 12 - 1);
-            draw_text_centered(fb, g.x, g.y + g.h - 18, g.w, 10, clbl, active ? KO_CREAM : KO_SLATE);
+            draw_text_centered(fb, g.x, g.y + g.h - 18, g.w, 10, clbl, active ? COL_CREMA : COL_ARDESIA);
         }
     }
 
@@ -1032,12 +1032,12 @@ void render_bottom_screen(uint16_t *fb, const UiState *ui, const SynthEngine *s)
                 if ((int)s->arp_latch_notes[l] == km) { latched = true; break; }
             }
         }
-        uint16_t fill = active ? KO_CORAL : seq_on ? KO_TEAL : latched ? KO_AMBER : KO_INK;
+        uint16_t fill = active ? COL_CORALLO : seq_on ? COL_OTTANIO : latched ? COL_AMBRA : COL_NERO;
         fill_round_rect(fb, g.x, g.y, g.w, g.h, 2, fill);
-        draw_round_rect(fb, g.x, g.y, g.w, g.h, 2, active ? KO_CREAM : KO_INK);
+        draw_round_rect(fb, g.x, g.y, g.w, g.h, 2, active ? COL_CREMA : COL_NERO);
         if (!active && !seq_on) {
-            fill_round_rect(fb, g.x + 2, g.y + 3, g.w - 4, g.h - 9, 1, KO_SLATE);
-            fill_rect(fb, g.x + 2, g.y + 2, g.w - 4, 2, KO_SLATE_HI);
+            fill_round_rect(fb, g.x + 2, g.y + 3, g.w - 4, g.h - 9, 1, COL_ARDESIA);
+            fill_rect(fb, g.x + 2, g.y + 2, g.w - 4, 2, COL_PIOMBO);
         }
     }
 }

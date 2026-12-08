@@ -14,9 +14,9 @@ static const char *CAT_NAMES[CAT_COUNT] = {
 static const uint16_t CAT_OFFSETS[CAT_COUNT] = { 0, 12, 24, 48, 60, 72 };
 static const uint16_t CAT_COUNTS[CAT_COUNT]  = { 12, 12, 24, 12, 12, 24 };
 
-static const char *WT_NAMES[SHRUB_NUM_WAVETABLES] = {
+static const char *WT_NAMES[ECTO_NUM_WAVETABLES] = {
     "BASIC SHP", "PWM ANLG",  "FM BELL",   "FORMANT",
-    "ACID HRM",  "SUPERSAW",  "DRAWBAR",   "CHIP GB",
+    "ACID HRM",  "SUPERSAW",  "DRAWBAR",   "SMERALDO",
     "BITCRUSH",  "RULE 30",   "RULE 90",   "HOLLOW",
     "BRASS",     "METALLIC",  "SUB HARM",  "ALIEN"
 };
@@ -62,7 +62,7 @@ static const char *ARP_DIV_NAMES[4] = {
 };
 
 const char *cat_get_name(uint8_t cat)       { return CAT_NAMES[cat % CAT_COUNT]; }
-const char *wt_get_name(uint8_t idx)        { return WT_NAMES[idx % SHRUB_NUM_WAVETABLES]; }
+const char *wt_get_name(uint8_t idx)        { return WT_NAMES[idx % ECTO_NUM_WAVETABLES]; }
 const char *warp_get_name(uint8_t idx)      { return WARP_NAMES[idx % WARP_COUNT]; }
 const char *sub_get_name(uint8_t idx)       { return SUB_NAMES[idx % SUB_COUNT]; }
 const char *flt_get_name(uint8_t idx)       { return FLT_NAMES[idx % FLT_COUNT]; }
@@ -131,8 +131,8 @@ static void set_pat(SeqPattern *pat, uint8_t bpm, uint8_t len,
                     const uint8_t notes[16], const uint8_t act[16],
                     const uint8_t acc[16], const uint8_t chd[16]) {
     pat->bpm = bpm;
-    pat->seq_len = (len < 1 || len > SHRUB_SEQ_STEPS) ? 16 : len;
-    for (int i = 0; i < SHRUB_SEQ_STEPS; i++) {
+    pat->seq_len = (len < 1 || len > ECTO_SEQ_STEPS) ? 16 : len;
+    for (int i = 0; i < ECTO_SEQ_STEPS; i++) {
         int src = i & 15;
         uint8_t step_len = 1u;
         if (act[src] && chd[src]) {
@@ -158,14 +158,14 @@ void bank_get_cat_range(uint8_t cat, uint16_t *start, uint16_t *count) {
 }
 
 void bank_load_preset(PatchBank *bank, uint16_t preset_idx) {
-    if (preset_idx >= SHRUB_NUM_PRESETS) preset_idx = 0;
+    if (preset_idx >= ECTO_NUM_PRESETS) preset_idx = 0;
     bank->current_preset = preset_idx;
     bank->live_patch = bank->presets[preset_idx];
     bank->active_category = bank->live_patch.category % CAT_COUNT;
 
     if (preset_idx >= CAT_OFFSETS[CAT_SEQ]) {
         uint16_t pat_idx = preset_idx - CAT_OFFSETS[CAT_SEQ];
-        if (pat_idx < SHRUB_NUM_SEQ_PATS) {
+        if (pat_idx < ECTO_NUM_SEQ_PATS) {
             const SeqPattern *pat = &bank->seq_patterns[pat_idx];
             bank->bpm = pat->bpm;
             bank->seq_len = pat->seq_len;
@@ -191,13 +191,13 @@ void bank_step_preset_in_category(PatchBank *bank, int delta) {
 }
 
 void bank_store_live_to_preset(PatchBank *bank, uint16_t preset_idx) {
-    if (preset_idx >= SHRUB_NUM_PRESETS) preset_idx = 0;
+    if (preset_idx >= ECTO_NUM_PRESETS) preset_idx = 0;
     bank->live_patch.category = bank->presets[preset_idx].category;
     bank->presets[preset_idx] = bank->live_patch;
     bank->current_preset = preset_idx;
     if (preset_idx >= CAT_OFFSETS[CAT_SEQ]) {
         uint16_t pat_idx = preset_idx - CAT_OFFSETS[CAT_SEQ];
-        if (pat_idx < SHRUB_NUM_SEQ_PATS) {
+        if (pat_idx < ECTO_NUM_SEQ_PATS) {
             bank->seq_patterns[pat_idx].bpm = bank->bpm;
             bank->seq_patterns[pat_idx].seq_len = bank->seq_len;
             memcpy(bank->seq_patterns[pat_idx].steps, bank->seq, sizeof(bank->seq));
@@ -230,7 +230,7 @@ void bank_init_defaults(PatchBank *bank) {
         bank->presets[1] = p;
     }
     {
-        SynthPatch p = make_base_patch("CHIP GB", CAT_LEAD);
+        SynthPatch p = make_base_patch("SMERALDO", CAT_LEAD);
         p.osc1_wt = 7; p.osc1_pos = 38; p.osc1_warp = WARP_PWM; p.osc1_warp_amt = 44;
         p.osc2_wt = 7; p.osc2_pos = 90; p.osc2_semi = 12; p.osc2_level = 45;
         p.lfo_shape = LFO_SIN; p.lfo_rate = 76; p.lfo_depth = 14; p.lfo_dest = LFO_DEST_PITCH;
@@ -238,7 +238,7 @@ void bank_init_defaults(PatchBank *bank) {
         bank->presets[2] = p;
     }
     {
-        SynthPatch p = make_base_patch("NES PULSE", CAT_LEAD);
+        SynthPatch p = make_base_patch("CREMISI", CAT_LEAD);
         p.osc1_wt = 7; p.osc1_pos = 24; p.osc2_wt = 7; p.osc2_pos = 56; p.osc2_detune = 5; p.osc2_level = 55;
         p.env1_a = 0; p.env1_d = 24; p.env1_s = 90; p.env1_r = 10;
         p.arp_on = 1; p.arp_mode = ARP_UP; p.arp_div = 3; p.chord_mode = CHORD_TRIAD;
@@ -294,7 +294,7 @@ void bank_init_defaults(PatchBank *bank) {
         bank->presets[10] = p;
     }
     {
-        SynthPatch p = make_base_patch("SOLINA LD", CAT_LEAD);
+        SynthPatch p = make_base_patch("AZZURRO", CAT_LEAD);
         p.osc1_wt = 1; p.osc1_pos = 58; p.osc2_wt = 5; p.osc2_pos = 64; p.osc2_detune = 16; p.osc2_level = 80;
         p.lfo_rate = 54; p.lfo_depth = 24; p.lfo_dest = LFO_DEST_PITCH;
         p.fx_chorus_mix = 82; p.fx_chorus_rate = 44; p.fx_delay_mix = 36;
@@ -305,7 +305,7 @@ void bank_init_defaults(PatchBank *bank) {
      * CATEGORY 1: BASS (12 Presets: 12..23)
      * ===================================================================== */
     {
-        SynthPatch p = make_base_patch("REESE BAS", CAT_BASS);
+        SynthPatch p = make_base_patch("INDACO", CAT_BASS);
         p.osc1_wt = 5; p.osc1_pos = 64; p.osc1_detune = -14; p.osc1_semi = -12;
         p.osc2_wt = 5; p.osc2_pos = 64; p.osc2_detune = 15; p.osc2_semi = -12; p.osc2_level = 105;
         p.sub_shape = SUB_SIN; p.sub_level = 85; p.flt_type = FLT_LP24; p.flt_cutoff = 50; p.flt_drive = 48;
@@ -313,7 +313,7 @@ void bank_init_defaults(PatchBank *bank) {
         bank->presets[12] = p;
     }
     {
-        SynthPatch p = make_base_patch("ACID 303", CAT_BASS);
+        SynthPatch p = make_base_patch("GIALLO", CAT_BASS);
         p.osc1_wt = 4; p.osc1_pos = 88; p.osc1_warp = WARP_SYNC; p.osc1_warp_amt = 32; p.osc1_semi = -12;
         p.flt_type = FLT_LP24; p.flt_cutoff = 30; p.flt_reso = 96; p.flt_drive = 64; p.flt_env2_amt = 60;
         p.env1_d = 38; p.env1_s = 0; p.env2_d = 26; p.poly_mode = 1; p.glide = 16; p.fx_dist_drive = 48;
@@ -342,7 +342,7 @@ void bank_init_defaults(PatchBank *bank) {
         bank->presets[16] = p;
     }
     {
-        SynthPatch p = make_base_patch("MOOG SUB", CAT_BASS);
+        SynthPatch p = make_base_patch("AMARANTO", CAT_BASS);
         p.osc1_wt = 0; p.osc1_pos = 84; p.osc1_semi = -12;
         p.osc2_wt = 1; p.osc2_pos = 50; p.osc2_semi = -12; p.osc2_detune = 6; p.osc2_level = 82;
         p.sub_shape = SUB_SAW; p.sub_level = 74; p.flt_type = FLT_LP24; p.flt_cutoff = 46; p.flt_reso = 32;
@@ -364,7 +364,7 @@ void bank_init_defaults(PatchBank *bank) {
         bank->presets[19] = p;
     }
     {
-        SynthPatch p = make_base_patch("808 SUB", CAT_BASS);
+        SynthPatch p = make_base_patch("ARANCIO", CAT_BASS);
         p.osc1_wt = 0; p.osc1_pos = 0; p.osc1_semi = -12;
         p.sub_shape = SUB_SIN; p.sub_level = 90; p.flt_cutoff = 54; p.flt_drive = 36;
         p.env1_a = 0; p.env1_d = 68; p.env1_s = 0; p.env1_r = 36;
@@ -387,7 +387,7 @@ void bank_init_defaults(PatchBank *bank) {
         bank->presets[22] = p;
     }
     {
-        SynthPatch p = make_base_patch("DIRTY 303", CAT_BASS);
+        SynthPatch p = make_base_patch("SENAPE", CAT_BASS);
         p.osc1_wt = 4; p.osc1_pos = 108; p.osc1_semi = -12;
         p.flt_type = FLT_LP24; p.flt_cutoff = 36; p.flt_reso = 102; p.flt_drive = 82; p.flt_env2_amt = 58;
         p.env1_d = 34; p.env1_s = 0; p.env2_d = 24; p.fx_dist_drive = 68; p.poly_mode = 1; p.glide = 14;
@@ -396,7 +396,7 @@ void bank_init_defaults(PatchBank *bank) {
 
     /* =====================================================================
      * CATEGORY 2: PAD (24 Rich Evolving Presets: 24..47)
-     * Inspired by Serum / Juno / CS80 / Tape / Ambient Wavetable synthesis
+     * Inspired by Turchese / Cobalto / Zaffiro / Tape / Ambient Wavetable synthesis
      * ===================================================================== */
     { /* P25: LUSH PAD */
         SynthPatch p = make_base_patch("LUSH PAD", CAT_PAD);
@@ -409,8 +409,8 @@ void bank_init_defaults(PatchBank *bank) {
         p.fx_chorus_mix = 78; p.fx_chorus_rate = 24; p.fx_delay_mix = 52; p.fx_delay_fb = 58;
         bank->presets[24] = p;
     }
-    { /* P26: JUNO PWM */
-        SynthPatch p = make_base_patch("JUNO PWM", CAT_PAD);
+    { /* P26: COBALTO */
+        SynthPatch p = make_base_patch("COBALTO", CAT_PAD);
         p.osc1_wt = 1; p.osc1_pos = 52; p.osc1_warp = WARP_PWM; p.osc1_warp_amt = 48; p.osc1_detune = -8;
         p.osc2_wt = 1; p.osc2_pos = 78; p.osc2_detune = 8; p.osc2_level = 82;
         p.sub_shape = SUB_SQR; p.sub_level = 36;
@@ -420,8 +420,8 @@ void bank_init_defaults(PatchBank *bank) {
         p.fx_chorus_mix = 86; p.fx_chorus_rate = 34; p.fx_delay_mix = 38;
         bank->presets[25] = p;
     }
-    { /* P27: CS80 BLAD */
-        SynthPatch p = make_base_patch("CS80 BLAD", CAT_PAD);
+    { /* P27: ZAFFIRO */
+        SynthPatch p = make_base_patch("ZAFFIRO", CAT_PAD);
         p.osc1_wt = 12; p.osc1_pos = 64; p.osc1_detune = -12;
         p.osc2_wt = 5; p.osc2_pos = 82; p.osc2_detune = 14; p.osc2_level = 88;
         p.flt_type = FLT_LP24; p.flt_cutoff = 42; p.flt_reso = 28; p.flt_env2_amt = 46;
@@ -639,7 +639,7 @@ void bank_init_defaults(PatchBank *bank) {
      * CATEGORY 3: PLUCK (12 Presets: 48..59)
      * ===================================================================== */
     {
-        SynthPatch p = make_base_patch("SERUM PLK", CAT_PLUCK);
+        SynthPatch p = make_base_patch("TURCHESE", CAT_PLUCK);
         p.osc1_wt = 14; p.osc1_pos = 56; p.osc1_warp = WARP_BEND; p.osc1_warp_amt = 48;
         p.osc2_wt = 0; p.osc2_pos = 64; p.osc2_semi = 12; p.osc2_level = 55;
         p.flt_type = FLT_LP24; p.flt_cutoff = 42; p.flt_reso = 34; p.flt_env2_amt = 56;
@@ -677,7 +677,7 @@ void bank_init_defaults(PatchBank *bank) {
         bank->presets[52] = p;
     }
     {
-        SynthPatch p = make_base_patch("MAU5 PLK", CAT_PLUCK);
+        SynthPatch p = make_base_patch("FUCSIA", CAT_PLUCK);
         p.osc1_wt = 5; p.osc1_pos = 88; p.osc1_detune = -10;
         p.osc2_wt = 5; p.osc2_pos = 88; p.osc2_detune = 10; p.osc2_level = 90;
         p.flt_type = FLT_LP24; p.flt_cutoff = 30; p.flt_reso = 24; p.flt_env2_amt = 58;
@@ -730,14 +730,14 @@ void bank_init_defaults(PatchBank *bank) {
      * CATEGORY 4: PIANO / KEYS (12 Presets: 60..71)
      * ===================================================================== */
     {
-        SynthPatch p = make_base_patch("RHODES EP", CAT_PIANO);
+        SynthPatch p = make_base_patch("AVORIO", CAT_PIANO);
         p.osc1_wt = 2; p.osc1_pos = 24; p.osc2_wt = 11; p.osc2_pos = 32; p.osc2_semi = 12; p.osc2_level = 42;
         p.flt_cutoff = 66; p.flt_env2_amt = 40; p.env1_d = 68; p.env1_s = 36; p.env1_r = 40; p.env2_d = 28;
         p.lfo_rate = 28; p.lfo_depth = 22; p.lfo_dest = LFO_DEST_PAN; p.fx_chorus_mix = 52;
         bank->presets[60] = p;
     }
     {
-        SynthPatch p = make_base_patch("DX7 EPIAN", CAT_PIANO);
+        SynthPatch p = make_base_patch("ARGENTO", CAT_PIANO);
         p.osc1_wt = 2; p.osc1_pos = 48; p.osc1_warp = WARP_FM; p.osc1_warp_amt = 36;
         p.osc2_wt = 2; p.osc2_pos = 18; p.osc2_semi = 12; p.osc2_detune = 6; p.osc2_level = 58;
         p.flt_cutoff = 96; p.env1_d = 76; p.env1_s = 28; p.env1_r = 46;
@@ -745,14 +745,14 @@ void bank_init_defaults(PatchBank *bank) {
         bank->presets[61] = p;
     }
     {
-        SynthPatch p = make_base_patch("WURLITZER", CAT_PIANO);
+        SynthPatch p = make_base_patch("BRONZO", CAT_PIANO);
         p.osc1_wt = 14; p.osc1_pos = 40; p.osc2_wt = 0; p.osc2_pos = 24; p.osc2_level = 45;
         p.flt_cutoff = 62; p.flt_drive = 34; p.flt_env2_amt = 44;
         p.env1_d = 56; p.env1_s = 24; p.env1_r = 32; p.lfo_rate = 56; p.lfo_depth = 20; p.lfo_dest = LFO_DEST_AMP;
         bank->presets[62] = p;
     }
     {
-        SynthPatch p = make_base_patch("CLAVINET", CAT_PIANO);
+        SynthPatch p = make_base_patch("CORALLO", CAT_PIANO);
         p.osc1_wt = 1; p.osc1_pos = 88; p.osc1_warp = WARP_PWM; p.osc1_warp_amt = 58;
         p.flt_cutoff = 58; p.flt_reso = 34; p.flt_drive = 28; p.flt_env2_amt = 54;
         p.env1_d = 38; p.env1_s = 12; p.env1_r = 14; p.env2_d = 22;
@@ -830,8 +830,8 @@ void bank_init_defaults(PatchBank *bank) {
         const uint8_t h[16] = {0};
         set_pat(&bank->seq_patterns[0], 118, 16, n, a, c, h);
     }
-    { /* P74 (idx 73): ACID 303 */
-        SynthPatch p = make_base_patch("ACID 303", CAT_SEQ);
+    { /* P74 (idx 73): LIMONE */
+        SynthPatch p = make_base_patch("LIMONE", CAT_SEQ);
         p.osc1_wt = 4; p.osc1_pos = 88; p.osc1_warp = WARP_SYNC; p.osc1_warp_amt = 34; p.osc1_semi = -12;
         p.flt_type = FLT_LP24; p.flt_cutoff = 28; p.flt_reso = 96; p.flt_drive = 64; p.flt_env2_amt = 60;
         p.env1_d = 36; p.env1_s = 0; p.env2_d = 24; p.poly_mode = 1; p.glide = 18; p.fx_dist_drive = 44; p.fx_delay_mix = 30;
@@ -1205,20 +1205,20 @@ static bool read_bank_file(const char *path, PatchBank *bank) {
     if (got != sizeof(s_load_tmp)) return false;
     if (s_load_tmp.magic != PATCH_BANK_MAGIC || s_load_tmp.version != PATCH_BANK_VERSION) return false;
     if (s_load_tmp.active_category >= CAT_COUNT) s_load_tmp.active_category = 0;
-    if (s_load_tmp.current_preset >= SHRUB_NUM_PRESETS) s_load_tmp.current_preset = 0;
+    if (s_load_tmp.current_preset >= ECTO_NUM_PRESETS) s_load_tmp.current_preset = 0;
     if (s_load_tmp.bpm < 40 || s_load_tmp.bpm > 240) s_load_tmp.bpm = 120;
-    if (s_load_tmp.seq_len < 1 || s_load_tmp.seq_len > SHRUB_SEQ_STEPS) s_load_tmp.seq_len = 16;
-    for (int i = 0; i < SHRUB_SEQ_STEPS; i++) {
-        if (s_load_tmp.seq[i].len < 1 || s_load_tmp.seq[i].len > SHRUB_SEQ_STEPS) {
+    if (s_load_tmp.seq_len < 1 || s_load_tmp.seq_len > ECTO_SEQ_STEPS) s_load_tmp.seq_len = 16;
+    for (int i = 0; i < ECTO_SEQ_STEPS; i++) {
+        if (s_load_tmp.seq[i].len < 1 || s_load_tmp.seq[i].len > ECTO_SEQ_STEPS) {
             s_load_tmp.seq[i].len = 1;
         }
     }
-    for (int p = 0; p < SHRUB_NUM_SEQ_PATS; p++) {
-        if (s_load_tmp.seq_patterns[p].seq_len < 1 || s_load_tmp.seq_patterns[p].seq_len > SHRUB_SEQ_STEPS) {
+    for (int p = 0; p < ECTO_NUM_SEQ_PATS; p++) {
+        if (s_load_tmp.seq_patterns[p].seq_len < 1 || s_load_tmp.seq_patterns[p].seq_len > ECTO_SEQ_STEPS) {
             s_load_tmp.seq_patterns[p].seq_len = 16;
         }
-        for (int i = 0; i < SHRUB_SEQ_STEPS; i++) {
-            if (s_load_tmp.seq_patterns[p].steps[i].len < 1 || s_load_tmp.seq_patterns[p].steps[i].len > SHRUB_SEQ_STEPS) {
+        for (int i = 0; i < ECTO_SEQ_STEPS; i++) {
+            if (s_load_tmp.seq_patterns[p].steps[i].len < 1 || s_load_tmp.seq_patterns[p].steps[i].len > ECTO_SEQ_STEPS) {
                 s_load_tmp.seq_patterns[p].steps[i].len = 1;
             }
         }
@@ -1236,7 +1236,6 @@ bool bank_save_sd(const PatchBank *bank) {
 bool bank_load_sd(PatchBank *bank) {
     if (read_bank_file("sd:/ecto_ds/bank.bin", bank)) return true;
     if (read_bank_file("fat:/ecto_ds/bank.bin", bank)) return true;
-    if (read_bank_file("sd:/shrub_dsi/bank.bin", bank)) return true;
     return false;
 }
 #else

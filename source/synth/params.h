@@ -1,5 +1,5 @@
-#ifndef SHRUB_PARAMS_H
-#define SHRUB_PARAMS_H
+#ifndef ECTO_PARAMS_H
+#define ECTO_PARAMS_H
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -8,14 +8,14 @@
 extern "C" {
 #endif
 
-#define SHRUB_SAMPLE_RATE    22050
-#define SHRUB_MAX_VOICES     4
-#define SHRUB_NUM_WAVETABLES 16
-#define SHRUB_WT_FRAMES      8
-#define SHRUB_WT_SIZE        128
-#define SHRUB_NUM_PRESETS    96
-#define SHRUB_NUM_SEQ_PATS   24
-#define SHRUB_SEQ_STEPS      64
+#define ECTO_SAMPLE_RATE    22050
+#define ECTO_MAX_VOICES     4
+#define ECTO_NUM_WAVETABLES 16
+#define ECTO_WT_FRAMES      8
+#define ECTO_WT_SIZE        128
+#define ECTO_NUM_PRESETS    96
+#define ECTO_NUM_SEQ_PATS   24
+#define ECTO_SEQ_STEPS      64
 
 typedef enum {
     CAT_LEAD = 0,
@@ -199,7 +199,7 @@ typedef struct {
 typedef struct {
     uint8_t bpm;
     uint8_t seq_len;
-    SeqStep steps[SHRUB_SEQ_STEPS];
+    SeqStep steps[ECTO_SEQ_STEPS];
 } SeqPattern;
 
 typedef struct {
@@ -211,12 +211,12 @@ typedef struct {
     uint8_t    bpm;             /* 40..240 */
     uint8_t    seq_len;         /* 1..64 */
     SynthPatch live_patch;
-    SeqStep    seq[SHRUB_SEQ_STEPS];
-    SynthPatch presets[SHRUB_NUM_PRESETS];
-    SeqPattern seq_patterns[SHRUB_NUM_SEQ_PATS];
+    SeqStep    seq[ECTO_SEQ_STEPS];
+    SynthPatch presets[ECTO_NUM_PRESETS];
+    SeqPattern seq_patterns[ECTO_NUM_SEQ_PATS];
 } PatchBank;
 
-#define PATCH_BANK_MAGIC   0x53485242u /* 'SHRB' */
+#define PATCH_BANK_MAGIC   0x4543544Fu /* 'ECTO' */
 #define PATCH_BANK_VERSION 4
 
 void bank_init_defaults(PatchBank *bank);
@@ -246,4 +246,4 @@ const char *note_get_name(uint8_t note, char *buf4);
 }
 #endif
 
-#endif /* SHRUB_PARAMS_H */
+#endif /* ECTO_PARAMS_H */

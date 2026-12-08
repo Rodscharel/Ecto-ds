@@ -81,7 +81,7 @@ Native **Nintendo DSi / DSi XL** synthesizer homebrew developed by **Level Beat*
 ## 05.0 Recipes: Ambient Music & Multi-Note Arp
 
 ### 1. Creating Long Ambient Soundscapes (Without Cutoffs)
-1. Pick a **`PAD`** preset (e.g. `P25 LUSH PAD`, `P27 CS80 BLAD`, or `P40 CATHEDRAL`).
+1. Pick a **`PAD`** preset (e.g. `P25 LUSH PAD`, `P27 ZAFFIRO`, or `P40 CATHEDRAL`).
 2. In **`ENV`**, set a soft attack (`ATK1 ~ 45`) and a long release (`REL1 ~ 105–120`).
 3. Tap **`SEQ64`** and set loop length to **`L:64`** on the top bar.
 4. On Step `01`, press **`X`** until `X8` or `X16` appears, set pitch with `L`/`R`, and optionally toggle **`CHD`** for open chords.

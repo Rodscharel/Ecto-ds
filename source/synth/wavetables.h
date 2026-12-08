@@ -1,5 +1,5 @@
-#ifndef SHRUB_WAVETABLES_H
-#define SHRUB_WAVETABLES_H
+#ifndef ECTO_WAVETABLES_H
+#define ECTO_WAVETABLES_H
 
 #include "params.h"
 #include <stdint.h>
@@ -23,10 +23,10 @@ extern "C" {
 #endif
 
 /* 16 wavetables x 8 frames x 128 samples (32 KB, 32-byte aligned) */
-extern int16_t g_wavetables[SHRUB_NUM_WAVETABLES][SHRUB_WT_FRAMES][SHRUB_WT_SIZE];
+extern int16_t g_wavetables[ECTO_NUM_WAVETABLES][ECTO_WT_FRAMES][ECTO_WT_SIZE];
 
 /* Hot DSP LUTs placed directly in ARM9 zero-wait-state DTCM (~3.1 KB total) */
-extern int16_t  g_sin_lut[SHRUB_WT_SIZE];
+extern int16_t  g_sin_lut[ECTO_WT_SIZE];
 extern uint32_t g_note_phase_inc[128];
 extern int32_t  g_cutoff_f_lut[128];
 extern int32_t  g_env_rate_lut[128];
@@ -68,4 +68,4 @@ static inline int32_t wt_sample_q15(uint8_t wt_idx, uint8_t pos7, uint32_t phase
 }
 #endif
 
-#endif /* SHRUB_WAVETABLES_H */
+#endif /* ECTO_WAVETABLES_H */

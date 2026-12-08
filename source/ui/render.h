@@ -1,5 +1,5 @@
-#ifndef SHRUB_RENDER_H
-#define SHRUB_RENDER_H
+#ifndef ECTO_RENDER_H
+#define ECTO_RENDER_H
 
 #include "controls.h"
 #include "../synth/dsp.h"
@@ -30,4 +30,4 @@ void render_bottom_screen(uint16_t *fb, const UiState *ui, const SynthEngine *s)
 }
 #endif
 
-#endif /* SHRUB_RENDER_H */
+#endif /* ECTO_RENDER_H */

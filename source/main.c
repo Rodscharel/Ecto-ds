@@ -67,7 +67,7 @@ static uint32_t compute_bottom_hash(const UiState *ui, const SynthEngine *s) {
     h |= ((uint32_t)(s->seq_rec_arm ? 1u : 0u) << 26);
     h |= ((uint32_t)(s->seq_gate_open ? 1u : 0u) << 27);
     h |= ((uint32_t)(s->bank.live_patch.arp_on ? 1u : 0u) << 28);
-    h |= ((uint32_t)(ui->push_grid_mode ? 1u : 0u) << 29);
+    h |= ((uint32_t)(ui->turchese_grid_mode ? 1u : 0u) << 29);
     h |= ((uint32_t)(ui->seq_deck_mode ? 1u : 0u) << 30);
     h ^= ((uint32_t)s->arp_latch_count << 2);
     h ^= ((uint32_t)(ui->seq_page & 3u) << 6);
@@ -214,7 +214,7 @@ int main(int argc, char **argv) {
     mmInitNoSoundbank();
 
     mm_stream stream = {
-        .sampling_rate = SHRUB_SAMPLE_RATE,
+        .sampling_rate = ECTO_SAMPLE_RATE,
         .buffer_length = 2048,
         .callback      = audio_stream_callback,
         .format        = MM_STREAM_16BIT_STEREO,

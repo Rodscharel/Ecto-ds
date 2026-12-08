@@ -1,5 +1,5 @@
-#ifndef SHRUB_CONTROLS_H
-#define SHRUB_CONTROLS_H
+#ifndef ECTO_CONTROLS_H
+#define ECTO_CONTROLS_H
 
 #include "../synth/dsp.h"
 #include <stdint.h>
@@ -65,17 +65,17 @@ typedef enum {
 #define UI_BTN_COUNT 16
 
 typedef enum {
-    PUSH_BTN_OCT_MINUS = 0,
-    PUSH_BTN_OCT_PLUS,
-    PUSH_BTN_HOLD,
-    PUSH_BTN_SCALE,
-    PUSH_BTN_BACK,
-    PUSH_BTN_COUNT
-} PushBarBtnId;
+    TURCHESE_BTN_OCT_MINUS = 0,
+    TURCHESE_BTN_OCT_PLUS,
+    TURCHESE_BTN_HOLD,
+    TURCHESE_BTN_SCALE,
+    TURCHESE_BTN_BACK,
+    TURCHESE_BTN_COUNT
+} TurcheseBarBtnId;
 
-#define PUSH_COLS      8
-#define PUSH_ROWS      6
-#define PUSH_NUM_PADS (PUSH_COLS * PUSH_ROWS)
+#define TURCHESE_COLS      8
+#define TURCHESE_ROWS      6
+#define TURCHESE_NUM_PADS (TURCHESE_COLS * TURCHESE_ROWS)
 
 typedef enum {
     SEQ_BTN_PLAY = 0,
@@ -109,10 +109,10 @@ typedef struct {
     uint8_t  subpage[MODE_COUNT];
     KnobId   active_knob;
     int8_t   octave;          /* -3..+3 (0 => base C3 = MIDI 48) */
-    int8_t   active_key;      /* 0..26 (piano) or 0..47 (push) or -1 */
-    int8_t   active_btn;      /* UiButtonId / PushBarBtnId or -1 */
+    int8_t   active_key;      /* 0..26 (piano) or 0..47 (turchese) or -1 */
+    int8_t   active_btn;      /* UiButtonId / TurcheseBarBtnId or -1 */
 
-    bool     push_grid_mode;  /* SELECT toggles 8x6 Isomorphic Pad grid */
+    bool     turchese_grid_mode;  /* SELECT toggles 8x6 Isomorphic Pad grid */
     bool     seq_deck_mode;   /* Strip 3 SEQ64 toggles 64-step drum-machine touch screen */
     uint8_t  seq_page;        /* 0..3 (01-16, 17-32, 33-48, 49-64) */
     bool     select_was_held;
@@ -146,7 +146,7 @@ typedef struct {
     uint8_t midi_note;
     bool    is_root;
     bool    is_in_scale;
-} PushPadGeom;
+} TurchesePadGeom;
 
 void ui_init(UiState *ui);
 void ui_update(UiState *ui, SynthEngine *s, uint32_t k_down, uint32_t k_held,
@@ -158,10 +158,10 @@ int ui_hit_test_button(int tx, int ty);
 int ui_hit_test_piano(int tx, int ty);
 void ui_get_piano_key_geom(int key_semitone_0_26, PianoKeyGeom *out);
 
-const UiRectBtn *ui_get_push_bar_rect(int btn_id);
-int ui_hit_test_push_bar(int tx, int ty);
-int ui_hit_test_push_pad(int tx, int ty);
-void ui_get_push_pad_geom(const UiState *ui, const SynthEngine *s, int pad_idx_0_47, PushPadGeom *out);
+const UiRectBtn *ui_get_turchese_bar_rect(int btn_id);
+int ui_hit_test_turchese_bar(int tx, int ty);
+int ui_hit_test_turchese_pad(int tx, int ty);
+void ui_get_turchese_pad_geom(const UiState *ui, const SynthEngine *s, int pad_idx_0_47, TurchesePadGeom *out);
 
 const UiRectBtn *ui_get_seq_bar_rect(int btn_id);
 int ui_hit_test_seq_bar(int tx, int ty);
@@ -178,4 +178,4 @@ void ui_get_left_knob_info(const UiState *ui, const SynthEngine *s, int slot_0_3
 }
 #endif
 
-#endif /* SHRUB_CONTROLS_H */
+#endif /* ECTO_CONTROLS_H */
